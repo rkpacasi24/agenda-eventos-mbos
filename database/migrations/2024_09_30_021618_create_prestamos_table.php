@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('prestamos', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('evento_id')->nullable();         
+            $table->unsignedBigInteger('evento_id')->nullable();
             $table->unsignedBigInteger('item_id');
+            $table->unsignedBigInteger('inventario_id');
             $table->unsignedBigInteger('requerimiento_id')->nullable();
             $table->integer('cantidad');
             $table->datetime('fechahora_ini');
@@ -24,6 +25,7 @@ return new class extends Migration
             $table->string('estado', 14); //POR CONFIRMAR, ANULADO, PRESTADO, DEVUELTO
 
             $table->foreign('item_id')->references('id')->on('items');
+            $table->foreign('inventario_id')->references('id')->on('inventarios');
             $table->foreign('evento_id')->references('id')->on('eventos')->onDelete('set null');
             $table->foreign('requerimiento_id')->references('id')->on('requerimientos')->onDelete('set null');
             $table->softDeletes();

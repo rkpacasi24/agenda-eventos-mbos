@@ -14,6 +14,7 @@ class PrestamoSeeder extends Seeder
         Prestamo::create([
             'evento_id' => 1,
             'item_id' => 7,
+            'inventario_id' => 7,
             'requerimiento_id' => null,
             'cantidad' => 1,
             'fechahora_ini' => '2024-12-01 09:00:00',
@@ -23,12 +24,13 @@ class PrestamoSeeder extends Seeder
             'observacion'=> '',
         ]);
 
-        
+
 
         // Segundo préstamo a otro evento
         Prestamo::create([
             'evento_id' => 2,
             'item_id' => 2,
+            'inventario_id' => 2,
             'requerimiento_id' => null,
             'cantidad' => 1,
             'fechahora_ini' => '2024-12-10 10:00:00',
@@ -42,6 +44,7 @@ class PrestamoSeeder extends Seeder
         Prestamo::create([
             'evento_id' => 4,
             'item_id' => 5,
+            'inventario_id' => 5,
             'requerimiento_id' => null,
             'cantidad' => 1,
             'fechahora_ini' => '2024-12-15 08:00:00',
@@ -54,6 +57,7 @@ class PrestamoSeeder extends Seeder
         Prestamo::create([
             'evento_id' => 5,
             'item_id' => 7,
+            'inventario_id' => 7,
             'requerimiento_id' => null,
             'cantidad' => 5,
             'fechahora_ini' => '2024-12-12 09:00:00',
@@ -67,6 +71,7 @@ class PrestamoSeeder extends Seeder
         Prestamo::create([
             'evento_id' => 3,
             'item_id' => 10,
+            'inventario_id' => 10,
             'requerimiento_id' => null,
             'cantidad' => 1,
             'fechahora_ini' => '2024-12-25 09:00:00',

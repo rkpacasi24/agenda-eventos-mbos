@@ -31,6 +31,11 @@ class Prestamo extends Model
         return $this->belongsTo(Item::class, 'item_id');
     }
 
+    public function pinventario()
+    {
+        return $this->belongsTo(Inventario::class, 'inventario_id');
+    }
+
     public function requerimiento(){
         return $this->belongsTo(Requerimiento::class, 'requerimiento_id');
     }

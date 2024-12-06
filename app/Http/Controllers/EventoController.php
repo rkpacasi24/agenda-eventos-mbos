@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Evento;
+use App\Models\Inventario;
 use App\Models\Ministerio;
 use App\Models\Tipo;
 use App\Models\Item;
@@ -12,7 +13,7 @@ use App\Models\Cliente;
 use App\Models\Cuenta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Barryvdh\DomPDF\Facade\Pdf; 
+use Barryvdh\DomPDF\Facade\Pdf;
 
 
 class EventoController extends Controller
@@ -30,9 +31,10 @@ class EventoController extends Controller
         $clientes = Cliente::all();
         $cuentas = Cuenta::all();
         $evento = new Evento();
+        $items = Item::all();
 
         $fechaSeleccionada = $request->query('date');
-        return view('evento.create', compact('evento', 'tipos', 'ministerios', 'ubicacions','clientes', 'cuentas','fechaSeleccionada'));
+        return view('evento.create', compact('evento', 'tipos', 'ministerios', 'ubicacions', 'clientes', 'cuentas', 'fechaSeleccionada', 'items'));
     }
 
     public function store(Request $request)
@@ -55,21 +57,21 @@ class EventoController extends Controller
                               ->orWhere(function ($query) use ($value, $request) {
                                   $query->where('fechahora_ini', '<=', $value)
                                         ->where('fechahora_fin', '>=', $request->fechahora_fin);
-                              });
-                    })->exists();
+                                });
+                        })->exists();
 
-                if ($exists) {
-                    echo "<script>alert('La ubicación ya está ocupada en el rango de fechas y horas seleccionado.');</script>";
-                    $fail('La ubicación ya está ocupada en el rango de fechas y horas seleccionado.');
-                }
-            },
-        ],
-        'fechahora_fin' => 'required|date|after_or_equal:fechahora_ini',
-        'cuenta_id' => 'required|exists:cuentas,id',
-        'precio' => 'required|numeric|min:0',
-        'descripcion' => 'required|string|max:255',
-        //\Log::info($request->all());
-    ]);
+                    if ($exists) {
+                        echo "<script>alert('La ubicación ya está ocupada en el rango de fechas y horas seleccionado.');</script>";
+                        $fail('La ubicación ya está ocupada en el rango de fechas y horas seleccionado.');
+                    }
+                },
+            ],
+            'fechahora_fin' => 'required|date|after_or_equal:fechahora_ini',
+            'cuenta_id' => 'required|exists:cuentas,id',
+            'precio' => 'required|numeric|min:0',
+            'descripcion' => 'required|string|max:255',
+            //\Log::info($request->all());
+        ]);
 
         $evento = new Evento();
         $evento->nombre = $request->nombre;
@@ -89,7 +91,28 @@ class EventoController extends Controller
         $evento->precio = $request->precio;
         $evento->estado = $request->estado;
         $evento->save();
-    
+
+        foreach ($request->pinventario as $inventario_id){
+            //actualiza el estado en el inventario
+            $pinv = Inventario::find($inventario_id);
+            $pinv->estado = $evento->estado;
+            $pinv->save();
+
+            //crea el pŕestamo
+            $prestamo = new Prestamo();
+            $prestamo->evento_id = $evento->id;
+            $prestamo->requerimiento_id = null;
+            $prestamo->item_id = $request->item;
+            $prestamo->inventario_id = $pinv->id;
+            $prestamo->cantidad = 1;
+            $prestamo->fechahora_ini = $evento->fechahora_fin;
+            $prestamo->fechahora_fin = $evento->fechahora_fin;
+            $prestamo->fechahora_devolucion = null;
+            $prestamo->estado = $evento->estado;
+            $prestamo->save();
+            unset($prestamo);
+        }
+
         return redirect()->route('evento.index')->with('success', 'Evento creado exitosamente.');
     }
 
@@ -105,8 +128,21 @@ class EventoController extends Controller
         $ubicacions = Ubicacion::all();
         $clientes = Cliente::all();
         $cuentas = Cuenta::all();
+        $items = Item::all();
+        $prestamos = Prestamo::where('evento_id', $evento->id)->get();
+        $lista_prestamos = [];
 
-        return view('evento.edit',compact('evento', 'tipos','ministerios', 'ubicacions','clientes','cuentas'));
+        foreach ($prestamos as $prestamo){
+            $pinventario = Inventario::find($prestamo->inventario_id);
+            $lista_prestamos[] = [
+                'id' => $pinventario->id,
+                'codigo' => $pinventario->codigo,
+                'descripcion' => $pinventario->descripcion,
+            ];
+        }
+        $lista_prestamos_str = json_encode($lista_prestamos);
+
+        return view('evento.edit', compact('evento', 'tipos', 'ministerios', 'ubicacions', 'clientes', 'cuentas', 'items', 'prestamos', 'lista_prestamos_str'));
     }
 
     public function update(Request $request, Evento $evento)
@@ -114,12 +150,12 @@ class EventoController extends Controller
         $id = Auth::id();
         $request->validate([
             'nombre' => 'required|string|max:255',
-            'tipo' => 'required|exists:tipos,id', 
+            'tipo' => 'required|exists:tipos,id',
             'precio' => 'required|numeric',
-           'fechahora_ini' => [
-            'required',
-            'date',
-            'after_or_equal:today',
+            'fechahora_ini' => [
+                'required',
+                'date',
+                'after_or_equal:today',
                 function ($attribute, $value, $fail) use ($request, $evento) {
                     $exists = Evento::where('ubicacion_id', $request->ubicacion)
                         ->where(function ($query) use ($value, $request) {
@@ -127,7 +163,7 @@ class EventoController extends Controller
                                 ->orWhereBetween('fechahora_fin', [$value, $request->fechahora_fin])
                                 ->orWhere(function ($query) use ($value, $request) {
                                     $query->where('fechahora_ini', '<=', $value)
-                                            ->where('fechahora_fin', '>=', $request->fechahora_fin);
+                                        ->where('fechahora_fin', '>=', $request->fechahora_fin);
                                 });
                         })
                         ->where('id', '!=', $evento->id) // Ignora el evento actual
@@ -161,6 +197,15 @@ class EventoController extends Controller
         $evento->estado = $request->estado;
         $evento->save();
 
+        //todo: completar la actualizacion de los préstamos
+        // o1) eliminar todos los prestamos actuales y agregar nuevos
+        // o2) revisar prestamo por prestamo, si existe en la lista de prestamos actual omitir, si no existe eliminar
+        // luego crear solo los que NO existen
+
+        //hay enfocarse a los estados
+        //devoluciones
+        //reportes
+
         return redirect()->route('evento.index');
     }
 
@@ -171,19 +216,22 @@ class EventoController extends Controller
     }
 
 
-    public function prestamos($id){
+    public function prestamos($id)
+    {
         $evento = Evento::find($id);
         $prestamos = $evento->prestamos;
-        return view('evento.prestamos',compact('evento', 'prestamos'));
+        return view('evento.prestamos', compact('evento', 'prestamos'));
     }
 
-    public function crearPrestamo($evento_id){
+    public function crearPrestamo($evento_id)
+    {
         $evento = Evento::find($evento_id);
         $items = Item::all();
         return view('evento.crear-prestamo', compact('evento', 'items'));
     }
 
-    public function storePrestamo($evento_id, Request $request){
+    public function storePrestamo($evento_id, Request $request)
+    {
         $evento = Evento::find($evento_id);
         $prestamo = new Prestamo();
         $prestamo->evento_id = $evento_id;
@@ -206,12 +254,13 @@ class EventoController extends Controller
 
         return response()->json($eventos);
     }
+
     public function editPrestamoEvento($evento_id, $prestamo_id)
     {
         $evento = Evento::findOrFail($evento_id);
         $prestamo = Prestamo::where('evento_id', $evento_id)->findOrFail($prestamo_id);
         $items = Item::all();
-        return view('evento.edit-prestamo', compact('evento', 'prestamo','items'));
+        return view('evento.edit-prestamo', compact('evento', 'prestamo', 'items'));
     }
 
     public function updatePrestamoEvento(Request $request, $evento_id, $prestamo_id)
@@ -245,11 +294,10 @@ class EventoController extends Controller
     }
 
 
-
     public function generarPDF($evento_id)
-{
-    $evento = Evento::findOrFail($evento_id);
-    $pdf = Pdf::loadView('pdf.evento', compact('evento'));
-    return $pdf->stream('evento.pdf');
-}
+    {
+        $evento = Evento::findOrFail($evento_id);
+        $pdf = Pdf::loadView('pdf.evento', compact('evento'));
+        return $pdf->stream('evento.pdf');
+    }
 }

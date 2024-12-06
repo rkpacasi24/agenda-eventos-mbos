@@ -21,7 +21,7 @@
             <select id="Cliente" name="cliente_id" class="form-control" required onchange="updateClientDetails()" required>
                 <option value="">Seleccione un cliente</option>
                 @foreach ($clientes as $cliente)
-                <option value="{{ $cliente->id }}" 
+                <option value="{{ $cliente->id }}"
                     {{ old('cliente_id', $evento->cliente_id) == $cliente->id ? 'selected' : '' }}>
                     {{ $cliente->nombre }}
                 </option>
@@ -53,7 +53,7 @@
             <input type="datetime-local" class="form-control" id="fechahora_ini" name="fechahora_ini"
             value="{{ old('fechahora_ini', isset($evento->fechahora_ini) ? $evento->fechahora_ini->format('Y-m-d\TH:i') : ($fechaSeleccionada ? $fechaSeleccionada . 'T00:00' : '')) }}">
         </div>
-        
+
         <div class="form-group col-md-6">
             <label for="fechahora_fin">Fecha y Hora de Finalización</label>
             <input type="datetime-local" class="form-control" id="fechahora_fin" name="fechahora_fin"
@@ -142,10 +142,10 @@
             <select id="Cuenta" name="cuenta_id" class="form-control" onchange="updateAccountDetails()" required>
                 <option value="">Seleccione una cuenta bancaria</option>
                 @foreach ($cuentas as $cuenta)
-                <option value="{{ $cuenta->id }}" 
+                <option value="{{ $cuenta->id }}"
                     {{ old('cuenta_id', $evento->cuenta_id) == $cuenta->id ? 'selected' : '' }}>
                     {{ $cuenta->nombre }}
-                </option>   
+                </option>
                 @endforeach
             </select>
         </div>
@@ -156,10 +156,10 @@
         </div>
         <div class="form-group col-md-4">
             <label for="precio">{{ __('Precio') }}</label>
-            <input type="number" id="precio" name="precio" class="form-control" step="0.01" 
+            <input type="number" id="precio" name="precio" class="form-control" step="0.01"
             value="{{old('precio',$evento->precio)}}"required>
         </div>
-    </div> 
+    </div>
 
     <!-- Fila 7: Descripción, Tipo de Evento y Precio -->
     <div class="form-row">
@@ -201,71 +201,6 @@
         </div>
 
     </div>
-
-
-    <!-- Botones -->
-    <div class="form-group text-right">
-        <a class="btn btn-outline-secondary" href="{{ route('evento.index') }}">{{ __('Cancelar') }}</a>
-        <button type="submit" class="btn btn-success">{{ __('Guardar') }}</button>
-    </div>
 </div>
-
-<script>
-    const clientes = @json($clientes); 
-    const cuentas = @json($cuentas); 
-
-    function updateClientDetails() {
-        const clienteId = document.getElementById('Cliente').value;
-        const cliente = clientes.find(c => c.id == clienteId);
-        if (cliente) {
-            document.getElementById('ci').value = cliente.ci || 'N/A';
-            document.getElementById('celular').value = cliente.celular || 'N/A';
-        } else {
-            document.getElementById('ci').value = '';
-            document.getElementById('celular').value = '';
-        }
-    }
-
-    function updateAccountDetails() {
-        const cuentaId = document.getElementById('Cuenta').value;
-        const cuenta = cuentas.find(c => c.id == cuentaId);
-        if (cuenta) {
-            document.getElementById('nrocuenta').value = cuenta.nrocuenta || 'N/A';
-        } else {
-            document.getElementById('nrocuenta').value = '';
-        }
-    }
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const inputFechaInicio = document.getElementById('fechahora_ini');
-        const inputFechaFin = document.getElementById('fechahora_fin');
-
-        if (inputFechaInicio) {
-            inputFechaInicio.addEventListener('change', function () {
-                const fechaInicio = new Date(this.value);
-                const fechaActual = new Date();
-                fechaActual.setHours(0, 0, 0, 0); // Ignorar la hora, comparar solo fecha
-
-                if (fechaInicio < fechaActual) {
-                    alert('La fecha de inicio no puede ser una fecha pasada.');
-                    this.value = ''; // Limpiar el campo para forzar al usuario a corregir
-                }
-            });
-        }
-
-        if (inputFechaFin) {
-            inputFechaFin.addEventListener('change', function () {
-                const fechaInicio = new Date(inputFechaInicio.value);
-                const fechaFin = new Date(this.value);
-
-                if (fechaFin < fechaInicio) {
-                    alert('La fecha de finalización no puede ser anterior a la fecha de inicio.');
-                    this.value = ''; // Limpiar el campo
-                }
-            });
-        }
-    });
-</script>
 
 
