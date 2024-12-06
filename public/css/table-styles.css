@@ -1,0 +1,33 @@
+/* Activar scroll horizontal */
+.table-responsive {
+    overflow-x: auto; /* Permitir scroll horizontal */
+    -webkit-overflow-scrolling: touch; /* Scroll suave en dispositivos móviles */
+}
+
+/* Evitar que el texto se corte */
+.table td, .table th {
+    white-space: nowrap; 
+}
+
+
+::-webkit-scrollbar {
+    height: 8px; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888; 
+    border-radius: 10px; 
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+}
+.contenedor {
+    scroll-behavior: smooth;
+}
+html {
+    scroll-behavior: smooth;
+}
+th, td {
+    white-space: nowrap;
+}

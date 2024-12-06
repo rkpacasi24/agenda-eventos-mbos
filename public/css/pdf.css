@@ -1,0 +1,226 @@
+h2 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 13pt;
+}
+.f1 {
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    width: 25%;
+    text-align: center;
+    font-weight: bold;
+
+}
+
+.f2 {
+    font-size: 5pt;
+    font-family: Arial, Helvetica, sans-serif;
+    width: 35%;
+    text-align: center;
+    font-weight: bold;
+    background-color: #8db4e2;
+}
+
+.f3 {
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    width: 15%;
+    font-weight: bold;
+    background-color: #8db4e2;
+}
+
+.r1 {
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    width: 15%;
+    font-weight: bold;
+    text-align: center;
+}
+
+.iv1 {
+    font-size: 8pt;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    font-weight: bold;
+    background-color: #8db4e2;
+}
+
+.iv2 {
+    text-align: center;
+    font-size: 8pt;
+    width: 2%;
+}
+
+.iv3 {
+    font-size: 7pt;
+}
+
+.dc1 {
+    width: 20%;
+    font-weight: bold;
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.dc2 {
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.s1p {
+    width: 20%;
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.s2 {
+    width: 50%;
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    height: 60px;
+}
+
+.c1 {
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    background-color: #aaaaaa;
+}
+.firma1{
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    background-color: #aaaaaa;
+    width: 10%;
+}
+.c2 {
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    height: 20px;
+}
+.c3 {
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    height: 80px;
+    font-weight: bold;
+    width: 25%;
+    vertical-align: top; /* Alinea el texto en la parte superior de la celda */
+    line-height: normal; /* Restablece la altura de línea a su valor normal */
+}
+.s1{
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    height: 20px;
+    width: 10%;
+    font-weight: bold;
+}
+.s2{
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 50px;
+    font-weight: bold;
+    vertical-align: top; /* Alinea el texto en la parte superior de la celda */
+    line-height: normal; /* Restablece la altura de línea a su valor normal */
+}
+.la1{
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 20px;
+    text-align: center;
+}
+.la2{
+    width: 3%;
+    text-align: center;
+}
+.la3{
+    font-size: 9pt;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 20px;
+    text-align: center;
+    width: 50%;
+}
+.la4{
+    font-size: 12pt;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 20px;
+    text-align: center;
+}
+
+.encabezado{
+    width: 20%;
+}
+/*tabla de encabezado*/
+.mi-tabla {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.mi-tabla th, .mi-tabla td {
+    border: 2px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+.mi-tabla th:first-child, .mi-tabla td:first-child {
+    border-top-left-radius: 10px;
+}
+
+.mi-tabla th:last-child, .mi-tabla td:last-child {
+    border-top-right-radius: 10px;
+}
+
+.mi-tabla tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+.mi-tabla tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}
+/*tabla de contenido*/
+
+.tabla-borde-grueso {
+    border: 2px solid black;
+    border-collapse: collapse;
+}
+
+.tabla-borde-grueso th, .tabla-borde-grueso td {
+    border: 2px solid black;
+    padding: 4px 8px;
+}
+
+.tabla-estilizada {
+    margin: 2px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.tabla-estilizada thead tr {
+    background-color: #8db4e2;
+    color: #ffffff;
+    text-align: left;
+}
+
+.tabla-estilizada tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.tabla-estilizada tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.tabla-estilizada tbody tr:last-of-type {
+    border-bottom: 2px solid #8db4e2;
+}
