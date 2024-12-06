@@ -95,6 +95,8 @@
                 $('.pinventario:checked').each(function (i, v) {
                     agregar_a_lista_prestamos($(this).data('id'), $(this).data('codigo'), $(this).data('descripcion'));
                 });
+                
+                 dibujar_lista_prestamos();
 
                 dibujar_lista_prestamos();
             });

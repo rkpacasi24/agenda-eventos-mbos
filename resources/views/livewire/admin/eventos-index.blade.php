@@ -1,12 +1,9 @@
-<head> 
-    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <title>@yield('title', 'Eventos')</title> 
-    <link rel="stylesheet" href="{{ asset('css/table-styles.css') }}"> 
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css"> 
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css"> 
-</head>
+
 <div class="container-fluid">
     <div class="row">
+        <link rel="stylesheet" href="{{ asset('css/table-styles.css') }}"> 
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css"> 
+        <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css"> 
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mt-4">
                 <div class="card-body">
@@ -33,13 +30,6 @@
                                     <tr>
                                         <!--BOTONES-->
                                         <td class="text-center">
-                                            <!-- Botón Prestamos -->
-                                                <a href="{{ route('evento.listar_prestamos', $evento->id) }}" 
-                                                    class="btn btn-info btn-sm" 
-                                                    title="Prestamos">
-                                                    <i class="fa fa-book"></i>
-                                                </a>
-                                            
                                                 <!-- Botón Editar -->
                                                 <a href="{{ route('evento.edit', $evento) }}" 
                                                     class="btn btn-success btn-sm" 
@@ -78,26 +68,15 @@
                                                 {{ ucfirst($evento->estado) }}
                                             </span>
                                         </td>
-                                        
-                                        {{-- <td class="text-center">
-                                            <a class="btn btn-success" href="{{ route('admin.eventos.edit', $evento) }}" title="Editar">
-                                                <i class="fa fa-pen" aria-hidden="true">&nbsp;Editar</i>
-                                            </a>   
-                                            <a class="btn btn-primary" href="{{ route('admin.videos.index', $evento) }}" title="Asignar Video">
-                                                <i class="fas fa-sign-in-alt" aria-hidden="true">&nbsp;Videos</i>
-                                            </a> 
-                                                                            
-                                        </td> --}}
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
                         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
                         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> 
                         <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script> 
-                        <script src="{{ asset('js/datatable.js') }}">
-                    
+                        <script src="{{ asset('js/datatable.js') }}"></script> 
+                    </div>
                 </div>
             </div>
         </div>

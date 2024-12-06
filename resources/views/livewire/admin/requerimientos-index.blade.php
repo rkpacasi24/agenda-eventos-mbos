@@ -1,8 +1,8 @@
 <div class="container-fluid">
     <div class="row">
         <link rel="stylesheet" href="{{ asset('css/table-styles.css') }}"> 
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css"> 
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css"> 
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css"> 
+        <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css"> 
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mt-4">
                 <div class="card-body">
@@ -24,12 +24,6 @@
                                 @foreach ($requerimientos as $requerimiento)
                                     <tr>
                                         <td class="text-center">
-                                            <!-- Botón Préstamos -->
-                                            <a href="{{ route('requerimiento.listar_prestamos', $requerimiento->id) }}" 
-                                               class="btn btn-info btn-sm" 
-                                               title="Ver Préstamos">
-                                                <i class="fa fa-book"></i>
-                                            </a>
                                             <!-- Botón Editar -->
                                             <a href="{{ route('requerimientos.edit', $requerimiento->id) }}" 
                                                class="btn btn-success btn-sm" 
