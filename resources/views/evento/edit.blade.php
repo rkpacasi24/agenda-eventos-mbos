@@ -27,11 +27,12 @@
 
     <div class="card">
         <div class="card-body">
-            <form action="{{ route('evento.store') }}" method="POST" enctype="multipart/form-data" id="form-evento">
+            <form action="{{ route('evento.update', $evento) }}" method="POST" enctype="multipart/form-data" id="form-evento">
+                @csrf
+                @method('put')
                 <div class="tab-content" id="evento-tabContent">
                     <div class="tab-pane fade show active" id="datos-evento" role="tabpanel"
                          aria-labelledby="datos-evento-tab">
-                        @csrf
                         @include('evento.partials.datos-evento')
                     </div>
                     <div class="tab-pane fade" id="prestamos-evento" role="tabpanel"
@@ -51,4 +52,3 @@
 @stop
 
 @include('evento.partials.scripts')
-

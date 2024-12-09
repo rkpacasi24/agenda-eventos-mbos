@@ -15,7 +15,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class RequerimientoController extends Controller
 {
     public function index()
-    {
+    {  
 
         return view('requerimiento.index');
     }
@@ -24,7 +24,7 @@ class RequerimientoController extends Controller
     {
         $clientes = Cliente::all();
         $cuentas = Cuenta::all();
-        $requerimiento = new Requerimiento();        
+        $requerimiento = new Requerimiento();
         return view('requerimiento.create', compact('requerimiento', 'clientes', 'cuentas'));
     }
 

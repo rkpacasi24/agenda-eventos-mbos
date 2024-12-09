@@ -19,7 +19,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class EventoController extends Controller
 {
     public function index()
-    {  
+    {
         return view('evento.index');
     }
 
@@ -33,12 +33,8 @@ class EventoController extends Controller
         $evento = new Evento();
         $items = Item::all();
 
-        //Lista de prestamos
-        $lista_prestamos = []; 
-        $lista_prestamos_str = json_encode($lista_prestamos);
-
         $fechaSeleccionada = $request->query('date');
-        return view('evento.create', compact('evento', 'tipos', 'ministerios', 'ubicacions', 'clientes', 'cuentas', 'fechaSeleccionada', 'items','lista_prestamos'));
+        return view('evento.create', compact('evento', 'tipos', 'ministerios', 'ubicacions', 'clientes', 'cuentas', 'fechaSeleccionada', 'items'));
     }
 
     public function store(Request $request)
@@ -183,7 +179,6 @@ class EventoController extends Controller
             'estado' => 'required|string',
         ]);
 
-        //Actualizar datos del evento
         $evento->nombre = $request->nombre;
         $evento->descripcion = $request->descripcion;
         $evento->fechahora_ini = $request->fechahora_ini;
@@ -202,43 +197,51 @@ class EventoController extends Controller
         $evento->estado = $request->estado;
         $evento->save();
 
-        //todo: completar la actualizacion de los préstamos
-        // o1) eliminar todos los prestamos actuales y agregar nuevos
         // o2) revisar prestamo por prestamo, si existe en la lista de prestamos actual omitir, si no existe eliminar
-        // luego crear solo los que NO existen
+        $lista_prestamos_activa = [];
+        $prestamos = Prestamo::where('evento_id', $evento->id)->get();
+        foreach ($prestamos as $prestamo){
+            if(in_array($prestamo->inventario_id, $request->pinventario)){
+                $lista_prestamos_activa[] = $prestamo->inventario_id;
+            } else {
+                //actualizar estado del inventario
+                $pinv = Inventario::find($prestamo->inventario_id);
+                $pinv->estado = 'DISPONIBLE';
+                $pinv->save();
 
-        //hay enfocarse a los estados
-        //devoluciones
-        //reportes
-        
-        $prestamos_actuales = Prestamo::where('evento_id', $evento->id)->get();
-        $invenarios_solicitados = $request->pinventario;
-        foreach ($prestamos_actuales as $prestamo){
-            if (!in_array($prestamo->inventario_id, $invenarios_solicitados)){
+                //elimina el prestamo que ya no está en la lista
                 $prestamo->delete();
             }
         }
-        foreach ($invenarios_solicitados as $inventario_id){
-            $existe = $prestamos_actuales->firstWhere('inventario_id',$inventario_id);
-            if (!$existe){
+
+        // luego crear solo los que NO existen
+        foreach ($request->pinventario as $inventario_id){
+            if(!in_array($inventario_id, $lista_prestamos_activa)){
+                //actualiza el estado en el inventario
                 $pinv = Inventario::find($inventario_id);
                 $pinv->estado = $evento->estado;
                 $pinv->save();
 
-                $prestamo = new Prestamo();
-                $prestamo->evento_id = $evento->id;
-                $prestamo->requerimiento_id = null;
-                $prestamo->item_id = $request->item;
-                $prestamo->inventario_id = $pinv->id;
-                $prestamo->cantidad = 1;
-                $prestamo->fechahora_ini = $evento->fechahora_fin;
-                $prestamo->fechahora_fin = $evento->fechahora_fin;
-                $prestamo->estado = $evento->estado;
-                $prestamo->save();
+                //crea el pŕestamo
+                $nuevo_prestamo = new Prestamo();
+                $nuevo_prestamo->evento_id = $evento->id;
+                $nuevo_prestamo->requerimiento_id = null;
+                $nuevo_prestamo->item_id = $request->item;
+                $nuevo_prestamo->inventario_id = $pinv->id;
+                $nuevo_prestamo->cantidad = 1;
+                $nuevo_prestamo->fechahora_ini = $evento->fechahora_fin;
+                $nuevo_prestamo->fechahora_fin = $evento->fechahora_fin;
+                $nuevo_prestamo->fechahora_devolucion = null;
+                $nuevo_prestamo->estado = $evento->estado;
+                $nuevo_prestamo->save();
             }
         }
 
-        return redirect()->route('evento.index')->with('success', 'Evento actualizado exitosamente.');
+        //hay enfocarse a los estados
+        //devoluciones
+        //reportes
+
+        return redirect()->route('evento.index');
     }
 
     public function destroy(Evento $evento)
