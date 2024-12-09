@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('codigo');
             $table->text('descripcion');
-            $table->string('estado'); 
+            $table->string('estado', 16); //DISPONIBLE, DAÑADO, EN MANTENIMIENTO, EXTRAVIADO, NO DISPONIBLE
             $table->text('observacion')->nullable();
             $table->unsignedBigInteger('item_id')->nullable();
             $table->foreign('item_id')->references('id')->on('items')->onDelete('set null');
             $table->softDeletes();
-            
+
             $table->timestamps();
         });
     }

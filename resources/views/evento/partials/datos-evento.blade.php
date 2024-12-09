@@ -4,10 +4,10 @@
         <div class="form-group col-md-12">
             <label for="inputNombre">{{ __('Nombre del Evento') }}</label>
             <input type="text" id="nombre" name="nombre"
-                class="form-control to-uppercase @error('nombre') is-invalid @enderror"
-                value="{{ old('nombre', $evento->nombre) }}" placeholder="{{ __('Nombre del Evento') }}" autofocus>
+                   class="form-control to-uppercase @error('nombre') is-invalid @enderror"
+                   value="{{ old('nombre', $evento->nombre) }}" placeholder="{{ __('Nombre del Evento') }}" autofocus>
             @error('nombre')
-                <span class="invalid-feedback" role="alert">
+            <span class="invalid-feedback" role="alert">
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
@@ -18,30 +18,31 @@
     <div class="form-row">
         <div class="form-group col-md-4">
             <label for="Cliente">{{ __('Cliente') }}</label>
-            <select id="Cliente" name="cliente_id" class="form-control" required onchange="updateClientDetails()" required>
+            <select id="Cliente" name="cliente_id" class="form-control" required onchange="updateClientDetails()"
+                    required>
                 <option value="">Seleccione un cliente</option>
                 @foreach ($clientes as $cliente)
-                <option value="{{ $cliente->id }}"
-                    {{ old('cliente_id', $evento->cliente_id) == $cliente->id ? 'selected' : '' }}>
-                    {{ $cliente->nombre }}
-                </option>
+                    <option value="{{ $cliente->id }}"
+                        {{ old('cliente_id', $evento->cliente_id) == $cliente->id ? 'selected' : '' }}>
+                        {{ $cliente->nombre }}
+                    </option>
                 @endforeach
             </select>
         </div>
         <div class="form-group col-md-4">
             <label for="ci">{{ __('CI') }}</label>
             <input type="text" id="ci" name="ci" class="form-control" readonly
-            value="{{ old('ci', $evento->cliente->ci ?? '') }}">
+                   value="{{ old('ci', $evento->cliente->ci ?? '') }}">
         </div>
         <div class="form-group col-md-4">
             <label for="celular">{{ __('Celular') }}</label>
             <input type="text" id="celular" name="celular" class="form-control" readonly
-            value="{{ old('celular', $evento->cliente->celular ?? '') }}">
+                   value="{{ old('celular', $evento->cliente->celular ?? '') }}">
         </div>
     </div>
 
     <!-- Fila 3: Fecha y hora del Evento -->
-        @if ($errors->any())
+    @if ($errors->any())
         <script>
             alert("{{ $errors->first() }}");
         </script>
@@ -51,14 +52,14 @@
         <div class="form-group col-md-6">
             <label for="fechahora_ini">Fecha y Hora de Inicio</label>
             <input type="datetime-local" class="form-control" id="fechahora_ini" name="fechahora_ini"
-            value="{{ old('fechahora_ini', isset($evento->fechahora_ini) ? $evento->fechahora_ini->format('Y-m-d\TH:i') : ($fechaSeleccionada ? $fechaSeleccionada . 'T00:00' : '')) }}">
+                   value="{{ old('fechahora_ini', isset($evento->fechahora_ini) ? $evento->fechahora_ini->format('Y-m-d\TH:i') : ($fechaSeleccionada ? $fechaSeleccionada . 'T00:00' : '')) }}">
         </div>
 
         <div class="form-group col-md-6">
             <label for="fechahora_fin">Fecha y Hora de Finalización</label>
             <input type="datetime-local" class="form-control" id="fechahora_fin" name="fechahora_fin"
-                value="{{ old('fechahora_fin', isset($evento) && $evento->fechahora_fin ? $evento->fechahora_fin->format('Y-m-d\TH:i') : '') }}"
-                required>
+                   value="{{ old('fechahora_fin', isset($evento) && $evento->fechahora_fin ? $evento->fechahora_fin->format('Y-m-d\TH:i') : '') }}"
+                   required>
         </div>
     </div>
 
@@ -104,18 +105,22 @@
             <label for="parqueo">¿Requiere Parqueo?</label>
             <select class="form-control" id="parqueo" name="parqueo" required>
                 <option value="0" {{ old('parqueo', isset($evento) && $evento->parqueo == 0 ? 'selected' : '') }}>
-                    No</option>
+                    No
+                </option>
                 <option value="1" {{ old('parqueo', isset($evento) && $evento->parqueo == 1 ? 'selected' : '') }}>
-                    Sí</option>
+                    Sí
+                </option>
             </select>
         </div>
         <div class="form-group col-md-3">
             <label for="limpieza">¿Requiere Limpieza?</label>
             <select class="form-control" id="limpieza" name="limpieza" required>
                 <option value="0"
-                    {{ old('limpieza', isset($evento) && $evento->limpieza == 0 ? 'selected' : '') }}>No</option>
+                    {{ old('limpieza', isset($evento) && $evento->limpieza == 0 ? 'selected' : '') }}>No
+                </option>
                 <option value="1"
-                    {{ old('limpieza', isset($evento) && $evento->limpieza == 1 ? 'selected' : '') }}>Sí</option>
+                    {{ old('limpieza', isset($evento) && $evento->limpieza == 1 ? 'selected' : '') }}>Sí
+                </option>
             </select>
         </div>
         <div class="form-group col-md-3">
@@ -130,8 +135,8 @@
         <div class="form-group col-md-3">
             <label for="encargado">Encargado de Limpieza</label>
             <input type="text" class="form-control" id="encargado" name="encargado"
-                value="{{ old('encargado', isset($evento) ? $evento->encargado : '') }}"
-                placeholder="Nombre del Encargado">
+                   value="{{ old('encargado', isset($evento) ? $evento->encargado : '') }}"
+                   placeholder="Nombre del Encargado">
         </div>
     </div>
 
@@ -142,64 +147,91 @@
             <select id="Cuenta" name="cuenta_id" class="form-control" onchange="updateAccountDetails()" required>
                 <option value="">Seleccione una cuenta bancaria</option>
                 @foreach ($cuentas as $cuenta)
-                <option value="{{ $cuenta->id }}"
-                    {{ old('cuenta_id', $evento->cuenta_id) == $cuenta->id ? 'selected' : '' }}>
-                    {{ $cuenta->nombre }}
-                </option>
+                    <option value="{{ $cuenta->id }}"
+                        {{ old('cuenta_id', $evento->cuenta_id) == $cuenta->id ? 'selected' : '' }}>
+                        {{ $cuenta->nombre }}
+                    </option>
                 @endforeach
             </select>
         </div>
         <div class="form-group col-md-4">
             <label for="nrocuenta">{{ __('Número de Cuenta') }}</label>
             <input type="text" id="nrocuenta" name="nrocuenta" class="form-control" readonly
-            value="{{old('nrocuenta',$evento->cuenta->nrocuenta ?? '')}}">
+                   value="{{old('nrocuenta',$evento->cuenta->nrocuenta ?? '')}}">
         </div>
         <div class="form-group col-md-4">
             <label for="precio">{{ __('Precio') }}</label>
             <input type="number" id="precio" name="precio" class="form-control" step="0.01"
-            value="{{old('precio',$evento->precio)}}"required>
+                   value="{{old('precio',$evento->precio)}}" required>
         </div>
     </div>
 
     <!-- Fila 7: Descripción, Tipo de Evento y Precio -->
     <div class="form-row">
-        <div class="form-group col-md-6">
+        <div class="form-group col-md-12">
             <label for="inputDescripcion">{{ __('Detalles del Evento') }}</label>
-            <textarea id="inputDescripcion" name="descripcion" class="form-control @error('descripcion') is-invalid @enderror"
-                placeholder="{{ __('Descripción del Evento') }}" required>{{ old('descripcion', $evento->descripcion) }}</textarea>
+            <textarea id="inputDescripcion" name="descripcion"
+                      class="form-control @error('descripcion') is-invalid @enderror"
+                      placeholder="{{ __('Descripción del Evento') }}"
+                      required>{{ old('descripcion', $evento->descripcion) }}</textarea>
             @error('descripcion')
-                <span class="invalid-feedback" role="alert">
+            <span class="invalid-feedback" role="alert">
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
         </div>
+    </div>
+    <div class="form-row">
         <div class="form-group col-md-6">
             <label for="estado">Estado</label>
             <select id="estado" name="estado" class="form-control">
                 <option value="POR CONFIRMAR"
                     {{ old('estado', $evento->estado ?? 'POR CONFIRMAR') == 'POR CONFIRMAR' ? 'selected' : '' }}>
-                    Por Confirmar
+                    POR CONFIRMAR
                 </option>
                 <option value="CONFIRMADO"
                     {{ old('estado', $evento->estado ?? 'POR CONFIRMAR') == 'CONFIRMADO' ? 'selected' : '' }}>
-                    Confirmado
+                    CONFIRMADO
                 </option>
                 <option value="ANULADO"
                     {{ old('estado', $evento->estado ?? 'POR CONFIRMAR') == 'ANULADO' ? 'selected' : '' }}>
-                    Anulado
+                    ANULADO
                 </option>
                 <option value="REALIZADO"
                     {{ old('estado', $evento->estado ?? 'POR CONFIRMAR') == 'REALIZADO' ? 'selected' : '' }}>
-                    Realizado
+                    REALIZADO
+                </option>
+                <option value="REALIZADO CON OBS"
+                    {{ old('estado', $evento->estado ?? 'POR CONFIRMAR') == 'REALIZADO CON OBS' ? 'selected' : '' }}>
+                    REALIZADO CON OBS
                 </option>
             </select>
             @error('estado')
-                <span class="invalid-feedback" role="alert">
+            <span class="invalid-feedback" role="alert">
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
         </div>
+    </div>
 
+    <div
+        class="row seccion-devolucion {{isset($evento->estado)? (in_array($evento->estado, ['REALIZADO', 'REALIZADO CON OBS'])?'':'d-none '):'d-none '}}">
+        <div class="form-group col-md-12">
+            <label for="fechahora_devolucion">Fecha y Hora devolución</label>
+            <input type="datetime-local" class="form-control" id="fechahora_devolucion" name="fechahora_devolucion"
+                   value="{{ isset($evento->fechahora_devolucion) ? $evento->fechahora_devolucion->format('Y-m-d\TH:i') : date('Y-m-d\TH:i') }}">
+        </div>
+        <div class="form-group col-12">
+            <label for="descripcion_devolucion">{{ __('Descripción devolución') }}</label>
+            <textarea id="descripcion_devolucion" name="descripcion_devolucion"
+                      class="form-control @error('descripcion_devolucion') is-invalid @enderror"
+                      placeholder="{{ __('Descripción de la devolución') }}">{{ old('descripcion_devolucion', $evento->descripcion_devolucion) }}</textarea>
+            @error('descripcion_devolucion')
+            <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+            @enderror
+        </div>
     </div>
 </div>
 

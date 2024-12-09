@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('nombre');
             $table->integer('cantidad');
             $table->text('descripcion');
-            $table->boolean('estado'); // habilitado o inhabilitado
 
             $table->unsignedBigInteger('categoria_id')->nullable();
             $table->foreign('categoria_id')->references('id')->on('categorias')->onDelete('set null');

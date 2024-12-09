@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
         $this->call(CuentaBancariaSeeder::class);
         $this->call(InventarioSeeder::class);
         $this->call(EventoSeeder::class);
+        $this->call(RequerimientoSeeder::class);
         $this->call(PrestamoSeeder::class);
     }
 }

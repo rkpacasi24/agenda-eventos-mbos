@@ -6,16 +6,16 @@ use App\Models\Cliente;
 use App\Models\Cuenta;
 use App\Models\Item;
 use App\Models\Prestamo;
+use App\Models\Inventario;
 use App\Models\Requerimiento; 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use DataTime;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class RequerimientoController extends Controller
 {
     public function index()
-    {  
+    {
 
         return view('requerimiento.index');
     }
@@ -25,7 +25,9 @@ class RequerimientoController extends Controller
         $clientes = Cliente::all();
         $cuentas = Cuenta::all();
         $requerimiento = new Requerimiento();
-        return view('requerimiento.create', compact('requerimiento', 'clientes', 'cuentas'));
+        $items = Item::all();
+        $lista_prestamos_str ='[]';        
+        return view('requerimiento.create', compact('requerimiento', 'clientes', 'cuentas','items','lista_prestamos_str'));
     }
 
     public function store(Request $request)

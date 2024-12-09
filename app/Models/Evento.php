@@ -17,6 +17,7 @@ class Evento extends Model
         'fechahora_ini',
         'fechahora_fin',
         'fechahora_devolucion',
+        'descripcion_devolucion',
         'precio',
         'limpieza',
         'parqueo',
@@ -67,5 +68,5 @@ class Evento extends Model
     {
         return $this->belongsTo(Cuenta::class, 'cuenta_id');
     }
-    
+
 }

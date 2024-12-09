@@ -21,7 +21,7 @@ class PrestamoSeeder extends Seeder
             'fechahora_fin' => '2024-12-01 18:00:00',
             'fechahora_devolucion' => '2024-12-02 09:00:00',
             'estado' => 'PRESTADO',
-            'observacion'=> '',
+            'descripcion_devolucion'=> '',
         ]);
 
 
@@ -37,7 +37,7 @@ class PrestamoSeeder extends Seeder
             'fechahora_fin' => '2024-12-10 20:00:00',
             'fechahora_devolucion' => '2024-12-11 10:00:00',
             'estado' => 'PRESTADO',
-            'observacion'=> '',
+            'descripcion_devolucion'=> '',
         ]);
 
 
@@ -51,7 +51,7 @@ class PrestamoSeeder extends Seeder
             'fechahora_fin' => '2024-12-15 20:00:00',
             'fechahora_devolucion' => '2024-12-16 08:00:00',
             'estado' => 'PRESTADO',
-            'observacion'=> '',
+            'descripcion_devolucion'=> '',
         ]);
 
         Prestamo::create([
@@ -64,7 +64,7 @@ class PrestamoSeeder extends Seeder
             'fechahora_fin' => '2024-12-12 17:00:00',
             'fechahora_devolucion' => '2024-12-13 09:00:00',
             'estado' => 'PRESTADO',
-            'observacion'=> '',
+            'descripcion_devolucion'=> '',
         ]);
 
 
@@ -78,7 +78,7 @@ class PrestamoSeeder extends Seeder
             'fechahora_fin' => '2024-12-25 18:00:00',
             'fechahora_devolucion' => '2024-12-26 09:00:00',
             'estado' => 'PRESTADO',
-            'observacion'=> '',
+            'descripcion_devolucion'=> '',
         ]);
     }
 }

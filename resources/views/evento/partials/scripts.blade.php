@@ -10,10 +10,12 @@
             return -1;
         }
 
-        function agregar_a_lista_prestamos(inventario_id, codigo, descripcion) {
+        function agregar_a_lista_prestamos(inventario_id, item_id, nombre_item, codigo, descripcion) {
             if (buscar_en_la_lista_prestamos(inventario_id) === -1) {
                 let prestamo = {
                     id: inventario_id,
+                    item_id: item_id,
+                    nombre_item: nombre_item,
                     codigo: codigo,
                     descripcion: descripcion
                 };
@@ -37,13 +39,15 @@
         }
 
         function dibujar_lista_prestamos() {
+            dibujar_resumen_lista_prestamos();
+
             let html = '';
             html += '<ul>';
 
             for (let i = 0; i < lista_prestamos.length; i++) {
                 html += '<li>';
                 html += lista_prestamos[i].codigo + ' - ' + lista_prestamos[i].descripcion;
-                html += ' <a href="#" onclick="eliminar_de_la_lista_prestamos(' + lista_prestamos[i].id + ')">Quitar</a>';
+                html += ' <a href="javascript:void(0)" onclick="eliminar_de_la_lista_prestamos(' + lista_prestamos[i].id + ')">Quitar</a>';
                 html += '<input type="hidden" name="pinventario[]" value="' + lista_prestamos[i].id + '" />';
                 html += '</li>';
             }
@@ -52,7 +56,51 @@
             $('#lista-prestamos').html(html)
         }
 
-        function agregar_lote() {
+        function seleccionar_todos_pinventario() {
+            $('.pinventario').prop('checked', true)
+        }
+
+        function deseleccionar_todos_pinventario() {
+            $('.pinventario').prop('checked', false)
+        }
+
+        function seleccionar_sig_pinventario(n) {
+            return $('.pinventario:not(:checked):lt(' + n + ')').prop('checked', true);
+        }
+
+        function quitar_todo_de_lista_prestamos() {
+            vaciar_la_lista_prestamos();
+            dibujar_lista_prestamos();
+        }
+
+        function dibujar_resumen_lista_prestamos() {
+            let html = '';
+            let total = 0;
+            let lista_items = [];
+
+            for(let i=0; i < lista_prestamos.length; i++){
+                if(lista_items['i' + lista_prestamos[i].item_id] === undefined){
+                    lista_items['i' + lista_prestamos[i].item_id] = {
+                        'nombre': lista_prestamos[i].nombre_item,
+                        'cantidad': 1,
+                    };
+                } else {
+                    lista_items['i' + lista_prestamos[i].item_id].cantidad++;
+                }
+                total++;
+            }
+
+            html += '<table class="table table-striped">';
+            for (let key in lista_items) {
+                html += '<tr>';
+                html += '<td>' + lista_items[key].nombre + '</td>';
+                html += '<td class="text-right">' + lista_items[key].cantidad + '</td>';
+                html += '</tr>';
+            }
+            html += '<tr><td>Total</td><td class="text-right">' + total + '</td></tr>';
+            html += '</table>';
+
+            $('#resumen-lista-prestamos').html(html);
         }
 
         let lista_prestamos = JSON.parse('{!! $lista_prestamos_str !!}');
@@ -60,7 +108,18 @@
         $(document).ready(function () {
             dibujar_lista_prestamos();
 
+            $('#estado').change(function() {
+                if(($(this).val() === 'REALIZADO') || ($(this).val() === 'REALIZADO CON OBS')){
+                    $('.seccion-devolucion').removeClass('d-none');
+                } else {
+                    $('.seccion-devolucion').addClass('d-none');
+                }
+            });
+
             $('#inputitem').change(function () {
+                let inventariosList = $('#inventariosList');
+                inventariosList.empty();
+
                 const itemId = $(this).val();
 
                 $.ajax({
@@ -68,21 +127,22 @@
                     type: 'GET',
                     data: {},
                     success: function (response) {
-                        console.log(response);
-                        $('#inventariosList').empty();
                         if (response.data && response.data.length > 0) {
                             response.data.forEach(function (inventario) {
-                                console.log(inventario);
                                 html = '<div class="form-check">';
-                                html += '<input type="checkbox" class="form-check-input pinventario" id="pinventario' + inventario.id + '" data-id="' + inventario.id + '" data-codigo="' + inventario.codigo + '" data-descripcion="' + inventario.descripcion + '" value="' + inventario.id + '">';
+                                html += '<input type="checkbox" class="form-check-input pinventario" ' +
+                                    'id="pinventario' + inventario.id + '" data-id="' + inventario.id + '" ' +
+                                    'data-itemid="' + inventario.item_id + '" data-nombreitem="' + response.item.nombre + '" ' +
+                                    'data-codigo="' + inventario.codigo + '" data-descripcion="' + inventario.descripcion + '" ' +
+                                    'value="' + inventario.id + '">';
                                 html += '<label class="form-check-label" for="pinventario' + inventario.id + '">';
                                 html += inventario.codigo + ' - ' + inventario.descripcion;
                                 html += '</label>';
                                 html += '</div>';
-                                $('#inventariosList').append(html);
+                                inventariosList.append(html);
                             });
                         } else {
-                            $('#inventariosList').append('<p>No hay inventarios disponibles para este item.</p>');
+                            inventariosList.append('<p>No hay inventarios disponibles para este item.</p>');
                         }
                     },
                     error: function (error) {
@@ -93,16 +153,14 @@
 
             $('#adicionar-a-la-lista').bind('click', function () {
                 $('.pinventario:checked').each(function (i, v) {
-                    agregar_a_lista_prestamos($(this).data('id'), $(this).data('codigo'), $(this).data('descripcion'));
+                    agregar_a_lista_prestamos($(this).data('id'), $(this).data('itemid'), $(this).data('nombreitem'), $(this).data('codigo'), $(this).data('descripcion'));
                 });
-                
-                 dibujar_lista_prestamos();
 
                 dibujar_lista_prestamos();
             });
 
-            $('#form-evento').bind('submit', function(){
-                if(lista_prestamos.length === 0){
+            $('#form-evento').bind('submit', function () {
+                /*if (lista_prestamos.length === 0) {
                     Swal.fire({
                         title: "Revisa!",
                         text: "Agrega algunos elementos para el préstamo!",
@@ -110,7 +168,17 @@
                     });
 
                     return false;
+                }*/
+                if (($('#estado').val() === 'REALIZADO CON OBS') && $('#descripcion_devolucion').val().trim() === '') {
+                    Swal.fire({
+                        title: "Por favor revisar!",
+                        text: "El campo de descripción de la devolución no puede estar vacío. Agregue información.",
+                        icon: "warning"
+                    });
+
+                    return false;
                 }
+
                 return true;
             });
         });

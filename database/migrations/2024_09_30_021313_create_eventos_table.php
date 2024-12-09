@@ -18,18 +18,19 @@ return new class extends Migration
             $table->datetime('fechahora_ini');
             $table->datetime('fechahora_fin');
             $table->datetime('fechahora_devolucion')->nullable();
+            $table->text('descripcion_devolucion')->nullable();
             $table->double('precio');
             $table->boolean('limpieza')->default(0); //  (0: No, 1: Si)
-            $table->boolean('parqueo')->default(0); 
+            $table->boolean('parqueo')->default(0);
             $table->boolean('banios')->default(0);
-            $table->string('encargado')->nullable(); 
+            $table->string('encargado')->nullable();
             $table->unsignedBigInteger('ubicacion_id');
             $table->unsignedBigInteger('tipo_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('ministerio_id');
             $table->unsignedBigInteger('cliente_id');
             $table->unsignedBigInteger('cuenta_id');
-            $table->string('estado', 14); //POR CONFIRMAR, CONFIRMADO, ANULADO, REALIZADO
+            $table->string('estado', 17); //POR CONFIRMAR, CONFIRMADO, ANULADO, REALIZADO, REALIZADO CON OBS
 
             $table->foreign('ubicacion_id')->references('id')->on('ubicacions');
             $table->foreign('tipo_id')->references('id')->on('tipos');

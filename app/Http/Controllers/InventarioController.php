@@ -59,36 +59,45 @@ class InventarioController extends Controller
         $inventario->delete();
         return redirect()->route('productos.inventario.index')->with('success', 'Inventario eliminado.');
     }
-    public function getInventarios(Request $request){
-            $request->validate([
+
+    public function getInventarios(Request $request)
+    {
+        $request->validate([
             'item_id' => 'required|exists:items,id',
-            ]);
-            $inventarios = Inventario::where('item_id', $request->item_id)->get();
-            return response()->json([
-                'data' => $inventarios,
-            ]);
+        ]);
+        $inventarios = Inventario::where('item_id', $request->item_id)->get();
+        return response()->json([
+            'data' => $inventarios,
+        ]);
     }
 
-    public function data($item_id){
+    public function data($item_id)
+    {
         $inventario = Inventario::where('item_id', $item_id)->where('estado', 'DISPONIBLE')->get();
+        $item = Item::find($item_id);
         //dd($inventario);
 
         return response()->json([
-            'data' => $inventario
+            'data' => $inventario,
+            'item' => $item,
         ]);
     }
-    public function getInventariosByItem($item_id)
-{
-    $inventarios = Inventario::where('item_id', $item_id)->get();
 
-    return response()->json($inventarios->map(function ($inventario) {
-        return [
-            'id' => $inventario->id,
-            'nombre' => $inventario->nombre,
-            'estado' => $inventario->estado,
-            'cantidad' => $inventario->cantidad,
-        ];
-    }));
-}
+    public function getInventariosByItem($item_id)
+    {
+        $item = Item::find($item_id);
+        $inventarios = Inventario::where('item_id', $item_id)->get();
+
+        return response()->json($inventarios->map(function ($inventario) use ($item) {
+            return [
+                'id' => $inventario->id,
+                'item_id' => $inventario->item_id,
+                'nombre_item' => $item->nombre,
+                'nombre' => $inventario->nombre,
+                'estado' => $inventario->estado,
+                'cantidad' => $inventario->cantidad,
+            ];
+        }));
+    }
 
 }

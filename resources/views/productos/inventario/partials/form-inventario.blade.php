@@ -32,11 +32,11 @@
             <div class="md-3 mt-2">
                 <label for="item_id">{{ __('Item') }}</label>
                 <div class="input-group">
-                    <select id="item_id" name="item_id" 
+                    <select id="item_id" name="item_id"
                             class="form-control @error('item_id') is-invalid @enderror">
                         <option value="" disabled selected>Seleccione un item</option>
                         @foreach ($items as $item)
-                            <option value="{{ $item->id }}" 
+                            <option value="{{ $item->id }}"
                                 {{ old('item_id') == $item->id ? 'selected' : '' }}>
                                 {{ $item->nombre }}
                             </option>
@@ -59,7 +59,7 @@
             <div class="md-3 mt-2">
                 <label for="descripcion">{{ __('Descripción') }}</label>
                 <div class="input-group">
-                    <textarea id="descripcion" name="descripcion" 
+                    <textarea id="descripcion" name="descripcion"
                               class="form-control @error('descripcion') is-invalid @enderror"
                               placeholder="Ingrese una descripción">{{ old('descripcion') }}</textarea>
                 </div>
@@ -72,22 +72,34 @@
 
             <!-- Estado -->
             <div class="md-3 mt-2">
-                <label for="estado">{{ __('Estado') }}</label>
-                <div class="input-group">
-                    <input type="text" id="estado" name="estado" 
-                           class="form-control @error('estado') is-invalid @enderror"
-                           value="{{ old('estado') }}" placeholder="Ingrese el estado">
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-toggle-on {{ config('adminlte.classes_auth_icon', '') }}"></span>
-                        </div>
-                    </div>
-                    @error('estado')
-                    <span class="invalid-feedback" role="alert">
-                        <strong>{{ $message }}</strong>
-                    </span>
-                    @enderror
-                </div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado" class="form-control">
+                    <option value="POR CONFIRMAR"
+                        {{ old('estado', $evento->estado ?? 'DISPONIBLE') == 'DISPONIBLE' ? 'selected' : '' }}>
+                        DISPONIBLE
+                    </option>
+                    <option value="DAÑADO"
+                        {{ old('estado', $evento->estado ?? 'DISPONIBLE') == 'DAÑADO' ? 'selected' : '' }}>
+                        DAÑADO
+                    </option>
+                    <option value="EN MANTENIMIENTO"
+                        {{ old('estado', $evento->estado ?? 'DISPONIBLE') == 'EN MANTENIMIENTO' ? 'selected' : '' }}>
+                        EN MANTENIMIENTO
+                    </option>
+                    <option value="EXTRAVIADO"
+                        {{ old('estado', $evento->estado ?? 'DISPONIBLE') == 'EXTRAVIADO' ? 'selected' : '' }}>
+                        EXTRAVIADO
+                    </option>
+                    <option value="NO DISPONIBLE"
+                        {{ old('estado', $evento->estado ?? 'DISPONIBLE') == 'NO DISPONIBLE' ? 'selected' : '' }}>
+                        NO DISPONIBLE
+                    </option>
+                </select>
+                @error('estado')
+                <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+                @enderror
             </div>
 
             <!-- Botones -->

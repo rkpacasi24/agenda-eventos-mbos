@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('prestamos', function (Blueprint $table) {
+        Schema::create('prestamos_2024', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('evento_id')->nullable();
             $table->unsignedBigInteger('item_id');
@@ -21,14 +21,13 @@ return new class extends Migration
             $table->datetime('fechahora_ini');
             $table->datetime('fechahora_fin');
             $table->datetime('fechahora_devolucion')->nullable();
-            $table->string('observacion')->nullable()->default('');
-            $table->string('estado', 14); //POR CONFIRMAR, ANULADO, PRESTADO, DEVUELTO
+            $table->string('descripcion_devolucion')->nullable()->default('');
+            $table->string('estado', 17); //POR CONFIRMAR, CONFIRMADO, ANULADO, REALIZADO, REALIZADO CON OBS
 
             $table->foreign('item_id')->references('id')->on('items');
             $table->foreign('inventario_id')->references('id')->on('inventarios');
             $table->foreign('evento_id')->references('id')->on('eventos')->onDelete('set null');
             $table->foreign('requerimiento_id')->references('id')->on('requerimientos')->onDelete('set null');
-            $table->softDeletes();
             $table->timestamps();
         });
     }
@@ -38,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('prestamos');
+        Schema::dropIfExists('prestamos_2024');
     }
 };

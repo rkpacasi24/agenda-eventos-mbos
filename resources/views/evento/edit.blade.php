@@ -52,3 +52,4 @@
 @stop
 
 @include('evento.partials.scripts')
+@include('evento.partials.css')
