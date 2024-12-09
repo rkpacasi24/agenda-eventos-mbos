@@ -78,17 +78,25 @@
         <div class="form-group col-md-6">
             <label for="estado">Estado</label>
             <select id="estado" name="estado" class="form-control">
-                <option value="POR CONFIRMAR" {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'POR CONFIRMAR' ? 'selected' : '' }}>
-                    Por Confirmar
+                <option value="POR CONFIRMAR"
+                    {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'POR CONFIRMAR' ? 'selected' : '' }}>
+                    POR CONFIRMAR
                 </option>
-                <option value="CONFIRMADO" {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'CONFIRMADO' ? 'selected' : '' }}>
-                    Confirmado
+                <option value="CONFIRMADO"
+                    {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'CONFIRMADO' ? 'selected' : '' }}>
+                    CONFIRMADO
                 </option>
-                <option value="ANULADO" {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'ANULADO' ? 'selected' : '' }}>
-                    Anulado
+                <option value="ANULADO"
+                    {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'ANULADO' ? 'selected' : '' }}>
+                    ANULADO
                 </option>
-                <option value="REALIZADO" {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'REALIZADO' ? 'selected' : '' }}>
-                    Realizado
+                <option value="REALIZADO"
+                    {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'REALIZADO' ? 'selected' : '' }}>
+                    REALIZADO
+                </option>
+                <option value="REALIZADO CON OBS"
+                    {{ old('estado', $requerimiento->estado ?? 'POR CONFIRMAR') == 'REALIZADO CON OBS' ? 'selected' : '' }}>
+                    REALIZADO CON OBS
                 </option>
             </select>
             @error('estado')
@@ -97,6 +105,26 @@
                 </span>
             @enderror
         </div>
+
+        <div
+        class="row seccion-devolucion {{isset($requerimiento->estado)? (in_array($requerimiento->estado, ['REALIZADO', 'REALIZADO CON OBS'])?'':'d-none '):'d-none '}}">
+        <div class="form-group col-md-12">
+            <label for="fechahora_devolucion">Fecha y Hora devolución</label>
+            <input type="datetime-local" class="form-control" id="fechahora_devolucion" name="fechahora_devolucion"
+                   value="{{ isset($requerimiento->fechahora_devolucion) ? $requerimiento->fechahora_devolucion->format('Y-m-d\TH:i') : date('Y-m-d\TH:i') }}">
+        </div>
+        <div class="form-group col-12">
+            <label for="descripcion_devolucion">{{ __('Descripción devolución') }}</label>
+            <textarea id="descripcion_devolucion" name="descripcion_devolucion"
+                      class="form-control @error('descripcion_devolucion') is-invalid @enderror"
+                      placeholder="{{ __('Descripción de la devolución') }}">{{ old('descripcion_devolucion', $requerimiento->descripcion_devolucion) }}</textarea>
+            @error('descripcion_devolucion')
+            <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+            @enderror
+        </div>
+    </div>
         
     </div>
 </div>

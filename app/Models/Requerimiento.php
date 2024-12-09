@@ -18,6 +18,11 @@ class Requerimiento extends Model
         'cuenta_id',
         'user_id',
     ];
+    protected $casts = [
+        'fechahora_ini' => 'datetime',
+        'fechahora_fin' => 'datetime',
+        'fechahora_devolucion' => 'datetime',
+    ];
     public function cliente(){
         return $this->belongsTo(Cliente::class, 'cliente_id');
     }

@@ -4,7 +4,7 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\InventarioController;
-use App\Http\Controllers\EstadisticaController;
+use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\RequerimientoController;
 use App\Http\Controllers\MinisterioController;
@@ -13,8 +13,6 @@ use App\Http\Controllers\TipoController;
 use App\Http\Controllers\UbicacionController;
 use App\Models\Evento;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
-
-use App\Http\Controllers\ReporteController;
 use Illuminate\Http\Request as LaravelRequest;
 use DragonCode\Contracts\Cashier\Http\Request as DragonRequest;
 use Illuminate\Support\Facades\Route;
@@ -94,6 +92,7 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
     Route::get('requerimientos/{id}/edit', [RequerimientoController::class, 'edit'])->name('requerimiento.edit');
     Route::resource('requerimientos', RequerimientoController::class);
     Route::delete('requerimientos/{requerimiento}', [RequerimientoController::class, 'destroy'])->name('requerimiento.destroy');
+    Route::post('/requerimientos/store', [RequerimientoController::class, 'store'])->name('requerimientos.store');
 
     // Rutas para Clientes
     Route::resource('clientes', ClienteController::class)->names('cliente');
@@ -161,14 +160,6 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
         Route::delete('{prestamo}', [PrestamoController::class, 'destroy'])->name('prestamo.destroy');
     });*/
 
-    // Rutas para Estadísticas
-    Route::get('estadisticas', [EstadisticaController::class, 'index'])->name('estadisticas.index');
-
-    // Rutas para Reportes
-    Route::prefix('reportes')->group(function () {
-        Route::get('/', [ReporteController::class, 'index'])->name('reporte.index');
-        Route::get('{evento}/solicitudEvento', [ReporteController::class, 'solicitudEvento'])->name('reporte.solicitudEvento');
-    });
     Route::get('/register', [RegisteredUserController::class, 'create']);
     Route::post('/register', [RegisteredUserController::class, 'store']);
 

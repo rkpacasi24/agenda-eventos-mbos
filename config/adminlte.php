@@ -365,7 +365,7 @@ return [
 
         [
             'text'        => 'Estadísticas',
-            'url'         => 'estadisticas/',
+            'url'         => 'reportes/',
             'icon'        => 'fas fa-chart-bar',
         ],
         

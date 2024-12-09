@@ -51,4 +51,5 @@
 @stop
 
 @include('requerimiento.partials.scripts')
+@include('requerimiento.partials.css')
 

@@ -7,7 +7,7 @@
     <h1>Estadísticas de Ministerios y Eventos</h1>
 
     <!-- Filtros -->
-    <form method="GET" action="{{ route('estadisticas.index') }}" class="mb-4">
+    <form method="GET" action="{{ route('reportes.index') }}" class="mb-4">
         <div class="row">
             <!-- Filtro Año -->
             <div class="col-md-4">

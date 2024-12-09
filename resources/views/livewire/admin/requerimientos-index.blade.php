@@ -37,12 +37,6 @@
                                                title="Ver PDF">
                                                 <i class="fa fa-eye"></i>
                                             </a>
-                                            <!-- Botón Devolución -->
-                                            <a href="#"
-                                               class="btn btn-primary btn-sm" 
-                                               title="Devolver">
-                                                <i class="fa fa-undo"></i>
-                                            </a>
                                         </td>
                                         <td class="text-center">{{ $requerimiento->cliente->nombre ?? 'Sin cliente' }}</td>
                                         <td class="text-center">{{ date('Y-m-d H:i', strtotime($requerimiento->fechahora_ini)) }}</td>

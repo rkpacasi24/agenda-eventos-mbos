@@ -44,9 +44,13 @@
                     <a class="btn btn-outline-secondary" href="{{ route('requerimiento.index') }}">{{ __('Cancelar') }}</a>
                     <button type="submit" class="btn btn-success">{{ __('Guardar') }}</button>
                 </div>
+                
+
             </form>
         </div>
     </div>
 @stop
 
 @include('requerimiento.partials.scripts')
+@include('requerimiento.partials.css')
+
