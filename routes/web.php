@@ -108,6 +108,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
     //RUTA VER pdf req
    // Route::get('requerimientos/{requerimiento}/pdf', [RequerimientoController::class, 'generatePdf'])->name('requerimiento.pdf');
     Route::get('/requerimientos/{id}/pdf', [RequerimientoController::class, 'generarPDF'])->name('requerimientos.pdf');
+    Route::post('/requerimientos/{id}', [RequerimientoController::class, 'update'])->name('requerimientos.update');
+
 
     // Rutas para Inventarios
     Route::get('productos/inventarios', [InventarioController::class, 'index'])->name('productos.inventario.index');

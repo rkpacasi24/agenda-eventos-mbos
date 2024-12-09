@@ -68,9 +68,25 @@ class RequerimientoController extends Controller
     {
         $clientes = Cliente::all();
         $cuentas = Cuenta::all();
+        $items = Item::all();
         $requerimiento->fechahora_ini = new \DateTime($requerimiento->fechahora_ini); 
         $requerimiento->fechahora_fin = new \DateTime($requerimiento->fechahora_fin);
-        return view('requerimiento.edit',compact('requerimiento', 'clientes','cuentas'));
+        $items = Item::all();
+        $prestamos = Prestamo::where('requerimiento_id', $requerimiento->id)->get();
+        $lista_prestamos = [];
+        
+        foreach ($prestamos as $prestamo) {
+            $pinventario = Inventario::find($prestamo->inventario_id);
+            $lista_prestamos[] = [
+                'id' => $pinventario->id,
+                'item_id' => $pinventario->item_id,
+                'nombre_item' => $pinventario->item->nombre,
+                'codigo' => $pinventario->codigo,
+                'descripcion' => $pinventario->descripcion,
+            ];
+        }
+        $lista_prestamos_str = json_encode($lista_prestamos);
+        return view('requerimiento.edit',compact('requerimiento', 'clientes','cuentas','items','prestamos','lista_prestamos_str'));
     }
 
     public function updatePrestamoRequerimiento(Request $request, $requerimiento_id, $prestamo_id)
@@ -115,7 +131,66 @@ class RequerimientoController extends Controller
         $requerimiento->cuenta_id = $request->cuenta_id;
         $requerimiento->user_id = $id;
         $requerimiento->estado = $request->estado;
+
+        if(in_array($requerimiento->estado, ['REALIZADO', 'REALIZADO CON OBS'])) {
+            $requerimiento->fechahora_devolucion = $request->fechahora_devolucion;
+            $requerimiento->descripcion_devolucion = $request->descripcion_devolucion;
+        } else {
+            $requerimiento->fechahora_devolucion = null;
+            $requerimiento->descripcion_devolucion = null;
+        }
         $requerimiento->save();
+
+        // o2) revisar prestamo por prestamo, si existe en la lista de prestamos actual omitir, si no existe eliminar
+        $lista_prestamos_activa = [];
+        $prestamos = Prestamo::where('requerimiento_id', $requerimiento->id)->get();
+        foreach ($prestamos as $prestamo) {
+            if (in_array($prestamo->inventario_id, $request->pinventario)) {
+                $lista_prestamos_activa[] = $prestamo->inventario_id;
+            } else {
+                //elimina el prestamo que ya no está en la lista
+                $prestamo->delete();
+            }
+        }
+        unset($prestamos);
+
+        // luego crear solo los que NO existen
+        // los préstamos son opcionales
+        if (isset($request->pinventario) && count($request->pinventario) > 0) {
+            foreach ($request->pinventario as $inventario_id) {
+                if (!in_array($inventario_id, $lista_prestamos_activa)) {
+                    //crea el pŕestamo
+                    $nuevo_prestamo = new Prestamo();
+                    $nuevo_prestamo->requerimiento_id =$requerimiento->id;
+                    $nuevo_prestamo->evento_id = null;
+                    $nuevo_prestamo->item_id = $request->item;
+                    $nuevo_prestamo->inventario_id = $inventario_id;
+                    $nuevo_prestamo->cantidad = 1;
+                    $nuevo_prestamo->fechahora_ini =$requerimiento->fechahora_fin;
+                    $nuevo_prestamo->fechahora_fin =$requerimiento->fechahora_fin;
+                    $nuevo_prestamo->fechahora_devolucion = null;
+                    $nuevo_prestamo->estado =$requerimiento->estado;
+                    $nuevo_prestamo->save();
+                }
+            }
+        }
+
+         //seccion de actualización de los pŕestamos
+         $prestamos = Prestamo::where('requerimiento_id', $requerimiento->id)->get();
+         foreach ($prestamos as $prestamo) {
+             $prestamo->estado = $requerimiento->estado;
+ 
+             if(in_array($requerimiento->estado, ['REALIZADO', 'REALIZADO CON OBS'])) {
+                 $prestamo->fechahora_devolucion = $request->fechahora_devolucion;
+                 $prestamo->descripcion_devolucion = $request->descripcion_devolucion;
+             } else {
+                 $prestamo->fechahora_devolucion = null;
+                 $prestamo->descripcion_devolucion = null;
+             }
+ 
+             $prestamo->save();
+         }
+
 
         return redirect()->route('requerimiento.index')->with('success','Requerimiento actualizado con exito');
     }
@@ -154,7 +229,7 @@ class RequerimientoController extends Controller
 
         $requerimiento = Requerimiento::find($requerimiento_id);
         $prestamo = new Prestamo();
-        $prestamo->evento_id = null;
+        $prestamo->requerimiento_id = null;
         $prestamo->requerimiento_id = $requerimiento_id;
         $prestamo->item_id = $request->item;
         $prestamo->cantidad = $request->cantidad;
@@ -179,9 +254,6 @@ class RequerimientoController extends Controller
     
         $pdf = Pdf::loadView('pdf.requerimiento', compact('requerimiento'))->setPaper('A4', 'portrait');
         return $pdf->stream('requerimiento.pdf'); // Para mostrar en el navegador
-        // return $pdf->download('evento.pdf'); // Para descargar directamente
-    }  
-
-    
-
+        // return $pdf->download('requerimiento.pdf'); // Para descargar directamente
+    }     
 }

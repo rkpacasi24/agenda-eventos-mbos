@@ -16,8 +16,8 @@
                                     <th class="text-center">FIN</th>
                                     <th class="text-center">DEVOLUCIÓN</th>
                                     <th class="text-center">PRECIO</th>
-                                    <th class="text-center">ATENDIDO POR</th>
                                     <th class="text-center">ESTADO</th>
+                                    <th class="text-center">ATENDIDO POR</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -55,12 +55,28 @@
                                             @endif
                                         </td>
                                         <td class="text-right">{{ number_format($requerimiento->precio, 2, ',', ' ') }}</td>
-                                        <td class="text-center">{{ $requerimiento->user->name ?? 'Sin responsable' }}</td>
-                                        <td class="text-center">
-                                            <span class="badge {{ $requerimiento->estado == 'CONFIRMADO' ? 'badge-success' : 'badge-warning' }}">
-                                                {{ ucfirst($requerimiento->estado) }}
-                                            </span>
+                                        <td class="text-left">
+                                            @switch($requerimiento->estado)
+                                                @case('CONFIRMADO')
+                                                    <span class="badge badge-info">{{ $requerimiento->estado }}</span>
+                                                    @break
+                                                @case('POR CONFIRMAR')
+                                                    <span class="badge badge-dark">{{ $requerimiento->estado }}</span>
+                                                    @break
+                                                @case('REALIZADO')
+                                                    <span class="badge badge-success">{{ $requerimiento->estado }}</span>
+                                                    @break
+                                                @case('REALIZADO CON OBS')
+                                                    <span class="badge badge-warning">{{ $requerimiento->estado }}</span>
+                                                    @break
+                                                @case('ANULADO')
+                                                    <span class="badge badge-secondary">{{ $requerimiento->estado }}</span>
+                                                    @break
+                                                @default
+                                                    <span class="">{{ $requerimiento->estado }}</span>
+                                            @endswitch
                                         </td>
+                                        <td class="text-center">{{ $requerimiento->user->name ?? 'Sin responsable' }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
