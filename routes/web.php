@@ -4,7 +4,7 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\InventarioController;
-use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\EstadisticaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\RequerimientoController;
 use App\Http\Controllers\MinisterioController;
@@ -151,17 +151,20 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
         'destroy' => 'adicionales.cuentas.destroy',
     ]);
 
-    /*Route::prefix('prestamos')->group(function () {
-        Route::get('{evento}', [PrestamoController::class, 'index'])->name('prestamo.index');
-        Route::get('{evento}/create', [PrestamoController::class, 'create'])->name('prestamo.create');
-        Route::post('store', [PrestamoController::class, 'store'])->name('prestamo.store');
-        Route::get('{prestamo}/edit', [PrestamoController::class, 'edit'])->name('prestamo.edit');
-        Route::put('{prestamo}', [PrestamoController::class, 'update'])->name('prestamo.update');
-        Route::delete('{prestamo}', [PrestamoController::class, 'destroy'])->name('prestamo.destroy');
-    });*/
+    //rutas estadisticas 
+    Route::get('/estadisticas', [App\Http\Controllers\EstadisticaController::class, 'index'])->name('estadisticas');
+    Route::get('/eventos', [App\Http\Controllers\EventoController::class, 'index'])->name('evento.index');
+    Route::get('/ministerios', [App\Http\Controllers\MinisterioController::class, 'index'])->name('ministerio.index');
+    Route::get('/ambientes', [App\Http\Controllers\UbicacionController::class, 'index'])->name('ubicacion.index');
+    Route::get('/estadisticas/grafico/ingresos', [EstadisticaController::class, 'getIngresosPorMes']);
+    Route::get('/estadisticas/grafico/items', [EstadisticaController::class, 'getItemsMasUsados']);
+    Route::get('/estadisticas/grafico/ambientes', [EstadisticaController::class, 'getAmbientesMasUsados']);
+    Route::get('/estadisticas/grafico/ministerios', [EstadisticaController::class, 'getMinisteriosMasUsados']);
+
+
+    // routes/web.php
 
     Route::get('/register', [RegisteredUserController::class, 'create']);
     Route::post('/register', [RegisteredUserController::class, 'store']);
-
 
 });

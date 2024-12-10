@@ -5,11 +5,11 @@ namespace App\Livewire\Admin;
 use App\Models\Evento;
 use Livewire\Component;
 
-class ReportesIndex extends Component
+class EstadisticasIndex extends Component
 {
     public function render()
     {
         $eventos = Evento::all();
-        return view('livewire.admin.reportes-index', compact('eventos'));
+        return view('livewire.admin.estadisticas-index', compact('eventos'));
     }
 }

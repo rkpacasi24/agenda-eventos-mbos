@@ -21,6 +21,7 @@
         "@fullcalendar/interaction": "^6.1.15",
         "@fullcalendar/timegrid": "^6.1.15",
         "boostrap": "^2.0.0",
+        "chart.js": "^4.4.7",
         "fullcalendar": "^6.1.15",
         "jquery": "^3.7.1",
         "npm": "^10.9.1"

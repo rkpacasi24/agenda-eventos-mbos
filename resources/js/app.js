@@ -1,10 +1,10 @@
 import './bootstrap';
 import $ from 'jquery';
+import Chart from 'chart.js/auto';
 
+window.Chart = Chart;
 window.$ = $;
 window.jQuery = $;
-
-
 
 $(document).ready(function () {
     $('#inputitem').change(function () {
