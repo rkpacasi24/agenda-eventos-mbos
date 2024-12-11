@@ -16,8 +16,8 @@ class EstadisticaController extends Controller
 {
     public function index()
     {
-        $totalEventos = Evento::count();
-        $totalRequerimientos = Requerimiento::count();
+        $totalEventos = Evento::whereIn('estado', ['REALIZADO', 'REALIZADO CON OBS'])->count();
+        $totalRequerimientos = Requerimiento::whereIn('estado', ['REALIZADO', 'REALIZADO CON OBS'])->count();
         $ministeriosTotales = Ministerio::count();
         $ingresosRequerimientos = Requerimiento::sum('precio');
         $ingresosEventos = Evento::sum('precio'); 
@@ -71,29 +71,15 @@ class EstadisticaController extends Controller
 
         return view('reportes.items-mas-usados', compact('itemsTotales', 'mes', 'anio'));
     }
-
-
-    public function getAmbientesMasUsados()
+    public function estadisticas()
     {
-        $ambientes = Ubicacion::select('nombre', DB::raw('COUNT(*) as total'))
-            ->join('eventos', 'ubicaciones.id', '=', 'eventos.ubicacion_id')
-            ->groupBy('ubicaciones.id')
-            ->orderByDesc('total')
-            ->limit(10)
-            ->get();
+        // Obtener datos necesarios
+        $ubicacions = Ubicacion::all()->groupBy('nombre')->map->count(); // Ejemplo: Agrupando y contando ubicaciones
+        $ministerios = Ministerio::all()->groupBy('nombre')->map->count(); // Agrupando ministerios
 
-        return response()->json($ambientes);
+        // Pasar datos a la vista
+        return view('estadistica.index', compact('ubicacions', 'ministerios'));
     }
-    public function getMinisteriosMasUsados()
-    {
-        $ministerios = Ministerio::select('nombre', DB::raw('COUNT(*) as total'))
-            ->join('requerimientos', 'ministerios.id', '=', 'requerimientos.ministerio_id')
-            ->groupBy('ministerios.id')
-            ->orderByDesc('total')
-            ->limit(10)
-            ->get();
 
-        return response()->json($ministerios);
-    }
 
 }

@@ -72,24 +72,17 @@
         </div>
     </div>
 </div>
-
-<div class="row">
-
-    <div class="col-md-6">
-        <canvas id="graficoIngresos"></canvas>
-    </div>
-    <div class="col-md-6">
-        <canvas id="graficoItems"></canvas>
-    </div>
-</div>
 <div class="row mt-4">
     <div class="col-md-6">
-        <canvas id="graficoAmbientes"></canvas>
+        <h5 class="text-center">Ambientes más usados</h5>
+        <canvas id="ubicacionsMasUsadosChart"></canvas>
     </div>
     <div class="col-md-6">
-        <canvas id="graficoMinisterios"></canvas>
+        <h5 class="text-center">Ministerios más usados</h5>
+        <canvas id="ministeriosMasUsadosChart"></canvas>
     </div>
 </div>
+
 
 @stop
 @include('estadistica.scripts')
