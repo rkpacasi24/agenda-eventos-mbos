@@ -35,7 +35,7 @@
                 <div class="icon">
                     <i class="fas fa-calendar-alt"></i>
                 </div>
-                <a href="{{ route('evento.index') }}" class="small-box-footer">
+                <a href="{{ route('reportes.eventos') }}" class="small-box-footer">
                     Más información <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
@@ -50,23 +50,23 @@
                 <div class="icon">
                     <i class="fas fa-building"></i>
                 </div>
-                <a href="{{ route('requerimiento.index') }}" class="small-box-footer">
+                <a href="{{ route('reportes.requerimientos') }}" class="small-box-footer">
                     Más información <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>
-        <!-- Tarjeta Amarilla: Ministerios -->
+        <!-- Tarjeta Azul Oscuro: Ítems Más Usados -->
         <div class="col-lg-3 col-6">
-            <div class="small-box bg-warning">
+            <div class="small-box bg-primary">
                 <div class="inner">
-                    <h3>{{ $ministeriosTotales }}</h3>
-                    <p>Ministerios Registrados</p>
+                    <h3>{{ $itemsMasUsados }}</h3>
+                    <p>Préstamos</p>
                 </div>
                 <div class="icon">
-                    <i class="fas fa-users"></i>
+                    <i class="fas fa-box"></i>
                 </div>
-                <a href="{{ route('ministerio.index') }}" class="small-box-footer">
-                    Más información <i class="fas fa-arrow-circle-right"></i>
+                <a href="{{ route('reportes.items-mas-usados')}}" class="small-box-footer">
+                    Items más usados<i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>

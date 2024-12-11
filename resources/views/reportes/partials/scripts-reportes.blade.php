@@ -1,0 +1,27 @@
+@section('js')
+<script>
+    $(document).ready(function () {
+        $('#datatable').DataTable({
+            responsive: true,
+            scrollX: true,
+            paging: true,
+            lengthMenu: [10, 25, 50, 100],
+            language: {
+                lengthMenu: "Mostrar _MENU_ registros",
+                zeroRecords: "No se encontraron resultados",
+                info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                infoEmpty: "Mostrando registros del 0 al 0 de un total de 0 registros",
+                infoFiltered: "(filtrado de un total de _MAX_ registros)",
+                search: "Buscar:",
+                paginate: {
+                    first: "Primero",
+                    last: "Último",
+                    next: "Siguiente",
+                    previous: "Anterior"
+                },
+                processing: "Procesando..."
+            }
+        });
+    });
+</script>
+@stop

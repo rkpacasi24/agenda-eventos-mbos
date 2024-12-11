@@ -19,12 +19,14 @@ class EstadisticaController extends Controller
         $totalEventos = Evento::count();
         $totalRequerimientos = Requerimiento::count();
         $ministeriosTotales = Ministerio::count();
-
         $ingresosRequerimientos = Requerimiento::sum('precio');
         $ingresosEventos = Evento::sum('precio'); 
         $ingresosTotales = $ingresosRequerimientos + $ingresosEventos;
 
-        return view('estadistica.index', compact('totalEventos', 'ingresosTotales', 'ministeriosTotales', 'totalRequerimientos'));
+        $totalPrestamosRequerimientos = Prestamo::whereHas('requerimiento')->count();
+        $totalPrestamosEventos = Prestamo::whereHas('evento')->count();
+        $itemsMasUsados = $totalPrestamosRequerimientos + $totalPrestamosEventos;
+        return view('estadistica.index', compact('totalEventos', 'totalRequerimientos', 'itemsMasUsados', 'ingresosTotales'));
     }
 
     public function getIngresosPorMes()
@@ -36,18 +38,41 @@ class EstadisticaController extends Controller
 
         return response()->json($ingresos);
     }
-
-    public function getItemsMasUsados()
+    public function getItemsMasUsados(Request $request)
     {
-        $items = Item::select('nombre', DB::raw('COUNT(*) as total'))
-            ->join('requerimientos', 'items.id', '=', 'requerimientos.item_id')
-            ->groupBy('items.id')
-            ->orderByDesc('total')
-            ->limit(10)
-            ->get();
+        $mes = $request->input('mes', date('m')); // Valor por defecto: mes actual
+        $anio = $request->input('anio', date('Y')); // Valor por defecto: año actual
 
-        return response()->json($items);
+        $itemsRequerimientos = Item::withCount(['prestamos as total_requerimientos' => function ($query) use ($mes, $anio) {
+            $query->whereHas('requerimiento', function ($subQuery) use ($mes, $anio) {
+                $subQuery->whereYear('created_at', $anio)
+                        ->whereMonth('created_at', $mes);
+            });
+        }])->get();
+
+        $itemsEventos = Item::withCount(['prestamos as total_eventos' => function ($query) use ($mes, $anio) {
+            $query->whereHas('evento', function ($subQuery) use ($mes, $anio) {
+                $subQuery->whereYear('created_at', $anio)
+                        ->whereMonth('created_at', $mes);
+            });
+        }])->get();
+
+        $itemsTotales = $itemsRequerimientos->map(function ($item) use ($itemsEventos) {
+            $eventos = $itemsEventos->firstWhere('id', $item->id);
+            return [
+                'nombre' => $item->nombre,
+                'total_requerimientos' => $item->total_requerimientos ?? 0,
+                'total_eventos' => $eventos->total_eventos ?? 0,
+                'total' => ($item->total_requerimientos ?? 0) + ($eventos->total_eventos ?? 0),
+            ];
+        });
+
+        $itemsTotales = $itemsTotales->sortByDesc('total')->take(10)->values();
+
+        return view('reportes.items-mas-usados', compact('itemsTotales', 'mes', 'anio'));
     }
+
+
     public function getAmbientesMasUsados()
     {
         $ambientes = Ubicacion::select('nombre', DB::raw('COUNT(*) as total'))
@@ -70,8 +95,5 @@ class EstadisticaController extends Controller
 
         return response()->json($ministerios);
     }
-
-
-
 
 }

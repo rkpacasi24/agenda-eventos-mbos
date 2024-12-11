@@ -1,7 +1,9 @@
 $(document).ready(function() {
     $('#datatable').DataTable({
         responsive: true,
-        scrollx: true,
+        scrollX: true,
+        scrollY: '400px',
+        paging: true,
         "language": {
             "lengthMenu": "Mostrar _MENU_ ",
             "zeroRecords": "No se encontraron resultados",
@@ -17,6 +19,7 @@ $(document).ready(function() {
             },
             "sProcessing": "Procesando...",
         },
+        scrollCollapse: true 
     });
     
 });

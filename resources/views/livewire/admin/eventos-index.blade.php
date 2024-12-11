@@ -1,13 +1,9 @@
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Eventos')</title>
-    <link rel="stylesheet" href="{{ asset('css/table-styles.css') }}">
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
-</head>
+<title>@yield('title', 'Eventos')</title>
 <div class="container-fluid">
     <div class="row">
+        <link rel="stylesheet" href="{{ asset('css/table-styles.css') }}">
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mt-4">
                 <div class="card-body">
@@ -99,13 +95,15 @@
                         </table>
                     </div>
                     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-                    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-                    <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
-                    <script src="{{ asset('js/datatable.js') }}">
+                    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> 
+                    <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script> 
+                    <script src="{{ asset('js/datatable.js') }}"></script>
 
-                        </div>
-                        </div>
-                        </div>
-                        </div>
-                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
 

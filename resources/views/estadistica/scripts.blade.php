@@ -18,7 +18,6 @@
         }
     });
 </script>
-<canvas id="myChart" width="400" height="200"></canvas>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // Gráfico de Ingresos

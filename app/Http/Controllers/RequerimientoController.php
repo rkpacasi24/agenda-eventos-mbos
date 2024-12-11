@@ -256,4 +256,17 @@ class RequerimientoController extends Controller
         return $pdf->stream('requerimiento.pdf'); // Para mostrar en el navegador
         // return $pdf->download('requerimiento.pdf'); // Para descargar directamente
     }     
+    //reporte por mes 
+    public function reportesPorMes(Request $request)
+    {
+        $mes = $request->get('mes', date('m')); // Mes actual por defecto
+        $anio = $request->get('anio', date('Y')); // Año actual por defecto
+
+        $requerimientos = Requerimiento::with('cliente')
+            ->whereMonth('created_at', $mes)
+            ->whereYear('created_at', $anio)
+            ->get();
+
+        return view('reportes.requerimientos', compact('requerimientos', 'mes', 'anio'));
+    }
 }

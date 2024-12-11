@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Categoria;
 use App\Models\Item;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ItemController extends Controller
 {
@@ -81,4 +82,22 @@ class ItemController extends Controller
         $item->delete();
         return redirect()->route('productos.item.index');
     }
+
+    public function getItemsMasUsados(Request $request)
+    {
+        $mes = $request->get('mes', date('m')); // Mes actual por defecto
+        $anio = $request->get('anio', date('Y')); // Año actual por defecto
+
+        $items = Item::select('items.nombre', DB::raw('COUNT(requerimientos.id) as total'))
+            ->join('requerimientos', 'items.id', '=', 'requerimientos.item_id')
+            ->whereMonth('requerimientos.created_at', $mes)
+            ->whereYear('requerimientos.created_at', $anio)
+            ->groupBy('items.id', 'items.nombre')
+            ->orderByDesc('total')
+            ->limit(10)
+            ->get();
+
+        return view('reportes.items-usados', compact('items', 'mes', 'anio'));
+    }
+
 }

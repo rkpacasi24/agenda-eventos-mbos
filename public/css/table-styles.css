@@ -1,33 +1,54 @@
-/* Activar scroll horizontal */
-.table-responsive {
-    overflow-x: auto; /* Permitir scroll horizontal */
-    -webkit-overflow-scrolling: touch; /* Scroll suave en dispositivos móviles */
+.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: #333;
 }
 
-/* Evitar que el texto se corte */
-.table td, .table th {
-    white-space: nowrap; 
+.table thead {
+    background-color: #343a40;
+    color: #fff;
+    font-weight: bold;
 }
 
-
-::-webkit-scrollbar {
-    height: 8px; 
+.table th, .table td {
+    padding: 0.75rem;
+    text-align: center;
+    border: 1px solid #dee2e6;
 }
 
-::-webkit-scrollbar-thumb {
-    background: #888; 
-    border-radius: 10px; 
+.table th.text-center, .table td.text-center {
+    text-align: center;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #555; 
+.badge {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
 }
-.contenedor {
-    scroll-behavior: smooth;
+
+.badge-info {
+    background-color: #17a2b8;
+    color: #fff;
 }
-html {
-    scroll-behavior: smooth;
+
+.badge-dark {
+    background-color: #343a40;
+    color: #fff;
 }
-th, td {
-    white-space: nowrap;
+
+.badge-success {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-secondary {
+    background-color: #6c757d;
+    color: #fff;
 }

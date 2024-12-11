@@ -359,4 +359,19 @@ class EventoController extends Controller
         $pdf = Pdf::loadView('pdf.evento', compact('evento'));
         return $pdf->stream('evento.pdf');
     }
+    //reportes por mes 
+    public function reportesPorMes(Request $request)
+    {
+        $mes = $request->get('mes', date('m')); // Mes actual por defecto
+        $anio = $request->get('anio', date('Y')); // Año actual por defecto
+
+        $eventos = Evento::with('cliente')
+            ->whereMonth('created_at', $mes)
+            ->whereYear('created_at', $anio)
+            ->get();
+
+        return view('reportes.eventos', compact('eventos', 'mes', 'anio'));
+    }
+
+
 }

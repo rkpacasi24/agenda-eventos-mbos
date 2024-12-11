@@ -160,10 +160,13 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
     Route::get('/estadisticas/grafico/items', [EstadisticaController::class, 'getItemsMasUsados']);
     Route::get('/estadisticas/grafico/ambientes', [EstadisticaController::class, 'getAmbientesMasUsados']);
     Route::get('/estadisticas/grafico/ministerios', [EstadisticaController::class, 'getMinisteriosMasUsados']);
-
+    //rutas reportes por mes eventos y requerimientos
+    Route::get('/reportes/eventos', [EventoController::class, 'reportesPorMes'])->name('reportes.eventos');
+    Route::get('/reportes/requerimientos', [RequerimientoController::class, 'reportesPorMes'])->name('reportes.requerimientos');
+    //ruta para items mas usados 
+    Route::get('/reportes/items-mas-usados', [EstadisticaController::class, 'getItemsMasUsados'])->name('reportes.items-mas-usados');
 
     // routes/web.php
-
     Route::get('/register', [RegisteredUserController::class, 'create']);
     Route::post('/register', [RegisteredUserController::class, 'store']);
 
