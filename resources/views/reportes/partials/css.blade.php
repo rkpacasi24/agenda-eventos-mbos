@@ -27,5 +27,14 @@
         background-color: #343a40;
         border-color: #454d55;
     }
+    .table-scrollable {
+    max-height: 400px; /* Controla el tamaño de la tabla */
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    margin: 0; /* Asegúrate de que no haya margen */
+    padding: 0; /* Elimina relleno innecesario */
+    }
+
 </style>
 @stop

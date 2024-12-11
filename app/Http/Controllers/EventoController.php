@@ -365,7 +365,7 @@ class EventoController extends Controller
         $mes = $request->get('mes', date('m')); // Mes actual por defecto
         $anio = $request->get('anio', date('Y')); // Año actual por defecto
 
-        $eventos = Evento::with('cliente')
+        $eventos = Evento::whereIn('estado', ['REALIZADO', 'REALIZADO CON OBS'])
             ->whereMonth('created_at', $mes)
             ->whereYear('created_at', $anio)
             ->get();

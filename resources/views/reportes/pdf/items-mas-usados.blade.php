@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Ítems Más Usados</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            margin: 20px;
+            padding: 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .header img {
+            width: 80px;
+            margin-right: 15px;
+        }
+        .header .title {
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        .table-container {
+            margin-top: 20px;
+        }
+        .section-title {
+            background-color: #4a73c6;
+            color: white;
+            text-align: center;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .table th {
+            background-color: #f2f2f2;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ public_path('vendor/adminlte/dist/img/MBOSblue.png') }}" alt="Logo">
+        <div class="title">
+            MISIÓN BOLIVIANA OCCIDENTAL SUR<br>
+            REPORTE ÍTEMS MÁS USADOS<br>
+            <span style="font-size: 14px;">Mes: {{ $mesNombre }} - Año: {{ $anio }}</span>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="section-title">Datos Importantes</div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Ítem</th>
+                    <th>Total en Requerimientos</th>
+                    <th>Total en Eventos</th>
+                    <th>Total de Uso</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($itemsTotales as $item)
+                    <tr>
+                        <td>{{ $item['nombre'] }}</td>
+                        <td>{{ $item['total_requerimientos'] }}</td>
+                        <td>{{ $item['total_eventos'] }}</td>
+                        <td>{{ $item['total'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        Generado automáticamente por el sistema - {{ now()->format('d/m/Y H:i') }}
+    </div>
+</body>
+</html>

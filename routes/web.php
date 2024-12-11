@@ -11,6 +11,7 @@ use App\Http\Controllers\MinisterioController;
 use App\Http\Controllers\CuentaController;
 use App\Http\Controllers\TipoController;
 use App\Http\Controllers\UbicacionController;
+use App\Http\Controllers\ReporteController;
 use App\Models\Evento;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 use Illuminate\Http\Request as LaravelRequest;
@@ -165,6 +166,10 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
     Route::get('/reportes/requerimientos', [RequerimientoController::class, 'reportesPorMes'])->name('reportes.requerimientos');
     //ruta para items mas usados 
     Route::get('/reportes/items-mas-usados', [EstadisticaController::class, 'getItemsMasUsados'])->name('reportes.items-mas-usados');
+    //rutas para reportes de estadisticas
+    Route::get('reportes/items-mas-usados/pdf', [ReporteController::class, 'generarPDFItems'])->name('reportes.items-mas-usados.pdf');
+    Route::get('reportes/eventos/pdf', [ReporteController::class, 'generarPDFEventos'])->name('reportes.eventos.pdf');
+    Route::get('reportes/requerimientos/pdf', [ReporteController::class, 'generarPDFRequerimientos'])->name('reportes.requerimientos.pdf');
 
     // routes/web.php
     Route::get('/register', [RegisteredUserController::class, 'create']);

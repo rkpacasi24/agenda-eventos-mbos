@@ -3,7 +3,9 @@
 @section('title', 'Reporte de Requerimientos')
 
 @section('content_header')
-    <h1>Reporte de Requerimientos</h1>
+    <div class="text-center">
+        <h1 class="font-weight-bold text-danger ">REPORTE DE REQUERIMIENTOS</h1>
+    </div>
     <form method="GET" action="{{ route('reportes.requerimientos') }}">
         <label for="mes">Mes:</label>
         <select name="mes" id="mes">
@@ -35,7 +37,8 @@
                                 <tr>
                                     <th>Descripción</th>
                                     <th>Cliente</th>
-                                    <th>Estado</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Finalización</th>
                                     <th>Precio</th>
                                 </tr>
                             </thead>
@@ -44,13 +47,18 @@
                                     <tr>
                                         <td>{{ $requerimiento->descripcion }}</td>
                                         <td>{{ $requerimiento->cliente->nombre }}</td>
-                                        <td>{{ $requerimiento->estado }}</td>
-                                        <td>Bs. {{ number_format($requerimiento->precio, 2) }}</td>
+                                        <td>{{ $requerimiento->fechahora_ini }}</td>
+                                        <td>{{ $requerimiento->fechahora_fin }}</td>
+                                        <td>Bs. {{ number_format($requerimiento->precio) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
                     </div>
+                    <a href="{{ route('reportes.requerimientos.pdf', ['mes' => $mes, 'anio' => $anio]) }}" target="_blank" class="btn btn-secondary mt-3">
+                        Generar PDF
+                    </a>
+                    
                 </div>
             </div>
         </div>

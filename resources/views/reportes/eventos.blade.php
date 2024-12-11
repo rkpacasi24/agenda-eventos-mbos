@@ -3,7 +3,9 @@
 @section('title', 'Reporte de Eventos')
 
 @section('content_header')
-    <h1>Reporte de Eventos</h1>
+    <div class="text-center">
+        <h1 class="font-weight-bold text-danger ">REPORTE DE EVENTOS</h1>
+    </div>
     <form method="GET" action="{{ route('reportes.eventos') }}">
         <label for="mes">Mes:</label>
         <select name="mes" id="mes">
@@ -35,7 +37,8 @@
                                 <tr>
                                     <th>Nombre del Evento</th>
                                     <th>Cliente</th>
-                                    <th>Estado</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Finalización</th>
                                     <th>Precio</th>
                                 </tr>
                             </thead>
@@ -44,13 +47,18 @@
                                     <tr>
                                         <td>{{ $evento->nombre }}</td>
                                         <td>{{ $evento->cliente->nombre }}</td>
-                                        <td>{{ $evento->estado }}</td>
+                                        <td>{{ $evento->fechahora_ini}}</td>
+                                        <td>{{ $evento->fechahora_fin }}</td>
                                         <td>Bs. {{ number_format($evento->precio, 2) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
                     </div>
+                    <a href="{{ route('reportes.eventos.pdf', ['mes' => $mes, 'anio' => $anio]) }}" target="_blank" class="btn btn-secondary mt-3">
+                        Generar PDF
+                    </a>
+                    
                 </div>
             </div>
         </div>

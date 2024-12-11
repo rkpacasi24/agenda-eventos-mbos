@@ -67,15 +67,14 @@
         .table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            margin-bottom: 15px;
         }
 
         .table th, .table td {
-            border: 1px solid black;
-            padding: 5px;
-            text-align: center;
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
         }
-
         .table th {
             background-color: #e0e0e0;
         }

@@ -3,7 +3,7 @@
 @section('title', 'Ministerios')
 
 @section('content_header')
-    <h1>Gestión de Ministerios/Departamentos/Instituciones</h1>
+<h2></h2>
 @stop
 
 @section('content')

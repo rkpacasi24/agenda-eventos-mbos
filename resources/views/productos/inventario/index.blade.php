@@ -3,7 +3,7 @@
 @section('title', 'Item')
 
 @section('content_header')
-    <h1>Gestión de Inventarios </h1>
+    <h2></h2>
 @stop
 
 @section('content')

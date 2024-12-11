@@ -3,7 +3,7 @@
 @section('title', 'Cuenta')
 
 @section('content_header')
-    <h1>Gestión de Cuentas Bancarias de la Institución</h1>
+<h2></h2>
 @stop
 
 

@@ -3,7 +3,9 @@
 @section('title', 'Reporte de Ítems Más Usados')
 
 @section('content_header')
-    <h1>Reporte de Ítems Más Usados</h1>
+    <div class="text-center">
+        <h1 class="font-weight-bold text-danger ">REPORTE DE ITEMS MAS USADOS</h1>
+    </div>
     <form method="GET" action="{{ route('reportes.items-mas-usados') }}">
         <label for="mes">Mes:</label>
         <select name="mes" id="mes">
@@ -51,6 +53,10 @@
                             </tbody>
                         </table>
                     </div>
+                    <!-- Botón para generar PDF -->
+                    <a href="{{ route('reportes.items-mas-usados.pdf', ['mes' => $mes, 'anio' => $anio]) }}" target="_blank" class="btn btn-secondary mt-3">
+                        Generar PDF
+                    </a>
                 </div>
             </div>
         </div>

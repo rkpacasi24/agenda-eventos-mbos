@@ -3,7 +3,7 @@
 @section('title', 'Tipo de Eventos')
 
 @section('content_header')
-    <h1>Gestión de Tipos de Evento</h1>
+<h2></h2>
 @stop
 
 @section('content')
