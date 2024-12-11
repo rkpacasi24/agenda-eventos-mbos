@@ -14,19 +14,70 @@ use Illuminate\Support\Facades\DB;
 
 class EstadisticaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $totalEventos = Evento::whereIn('estado', ['REALIZADO', 'REALIZADO CON OBS'])->count();
+        $anio = $request->query('anio', date('Y')); 
+        $mes = $request->query('mes', 'all'); 
+    
+        // Consultar eventos con los filtros aplicados
+        $queryEventos = Evento::query();
+        $queryEventos->whereYear('fechahora_ini', $anio);
+    
+        if ($mes !== 'all') {
+            $queryEventos->whereMonth('fechahora_ini', $mes);
+        }
+    
+        // Totales generales
+        $totalEventos = $queryEventos->whereIn('estado', ['REALIZADO', 'REALIZADO CON OBS'])->count();
         $totalRequerimientos = Requerimiento::whereIn('estado', ['REALIZADO', 'REALIZADO CON OBS'])->count();
         $ministeriosTotales = Ministerio::count();
         $ingresosRequerimientos = Requerimiento::sum('precio');
         $ingresosEventos = Evento::sum('precio'); 
         $ingresosTotales = $ingresosRequerimientos + $ingresosEventos;
-
+    
         $totalPrestamosRequerimientos = Prestamo::whereHas('requerimiento')->count();
         $totalPrestamosEventos = Prestamo::whereHas('evento')->count();
         $itemsMasUsados = $totalPrestamosRequerimientos + $totalPrestamosEventos;
-        return view('estadistica.index', compact('totalEventos', 'totalRequerimientos', 'itemsMasUsados', 'ingresosTotales'));
+    
+        // Obtener ministerios y contar eventos asociados con filtros de año y mes
+        $ministeriosPorEventos = Ministerio::withCount(['eventos' => function ($query) use ($anio, $mes) {
+            $query->whereYear('fechahora_ini', $anio);
+    
+            if ($mes !== 'all') {
+                $query->whereMonth('fechahora_ini', $mes);
+            }
+        }])
+        ->having('eventos_count', '>', 0)
+        ->orderBy('eventos_count', 'desc')
+        ->get();
+    
+        // Determinar el ministerio con más eventos
+        $ministerioConMasEventos = $ministeriosPorEventos->first();
+    
+        // Datos para el gráfico
+        $labels = $ministeriosPorEventos->pluck('nombre')->toArray();
+        $values = $ministeriosPorEventos->pluck('eventos_count')->toArray();
+    
+        // Generar colores dinámicos para el gráfico
+        $colors = [];
+        foreach ($labels as $label) {
+            $colors[] = sprintf('#%06X', mt_rand(0, 0xFFFFFF));
+        }
+    
+        return view('estadistica.index', compact(
+            'totalEventos',
+            'totalRequerimientos',
+            'ministeriosTotales',
+            'ingresosTotales',
+            'itemsMasUsados',
+            'labels',
+            'values',
+            'colors',
+            'anio',
+            'mes',
+            'ministeriosPorEventos',
+            'ministerioConMasEventos'
+        ));
     }
 
     public function getIngresosPorMes()
