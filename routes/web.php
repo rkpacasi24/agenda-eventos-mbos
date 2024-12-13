@@ -12,6 +12,8 @@ use App\Http\Controllers\CuentaController;
 use App\Http\Controllers\TipoController;
 use App\Http\Controllers\UbicacionController;
 use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RolController;
 use App\Models\Evento;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 use Illuminate\Http\Request as LaravelRequest;
@@ -170,7 +172,19 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
     Route::get('reportes/items-mas-usados/pdf', [ReporteController::class, 'generarPDFItems'])->name('reportes.items-mas-usados.pdf');
     Route::get('reportes/eventos/pdf', [ReporteController::class, 'generarPDFEventos'])->name('reportes.eventos.pdf');
     Route::get('reportes/requerimientos/pdf', [ReporteController::class, 'generarPDFRequerimientos'])->name('reportes.requerimientos.pdf');
+    //Roles
+    Route::resource('eventos', EventoController::class)->names('evento');
+    
+    //users
 
+    Route::get('/users', [UserController::class, 'index'])->name('user.index');
+    Route::get('/users/create', [UserController::class, 'create'])->name('user.create');
+    Route::post('/users', [UserController::class, 'store'])->name('user.store');
+    Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('user.destroy');
+    Route::patch('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('user.toggle-status');
+    
     // routes/web.php
     Route::get('/custom-register', [RegisteredUserController::class, 'create'])->middleware('guest')->name('register');
 

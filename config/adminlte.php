@@ -396,6 +396,13 @@ return [
                         ],
             ],
         ],
+
+        [
+            'text'        => 'Crear usuarios',
+            'url'         => 'users/',
+            'icon'        => 'fas fa-user',
+        ],
+        
         
         /*
         [

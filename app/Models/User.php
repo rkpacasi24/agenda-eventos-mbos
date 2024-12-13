@@ -27,6 +27,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'estado',
+        'rol_id'
     ];
 
     /**
@@ -76,5 +78,9 @@ class User extends Authenticatable
     
     public function requerimientos(){
         return $this->hasMany(Requerimiento::class, 'user_id');
+    }
+    public function rol()
+    {
+        return $this->belongsTo(Rol::class, 'rol_id');
     }
 }
