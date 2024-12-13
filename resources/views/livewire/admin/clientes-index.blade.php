@@ -39,8 +39,8 @@
                                                 <form action="{{ route('cliente.destroy', $cliente) }}" method="POST" style="display:inline;">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger" title="Eliminar" onclick="return confirm('¿Estás seguro de que deseas eliminar este cliente?');">
-                                                        <i class="fa fa-trash" aria-hidden="true"></i>&nbsp;Eliminar
+                                                    <button type="submit" class="btn btn-secondary" title="Infor." onclick="return confirm('¿Estás seguro de que deseas eliminar este cliente?');">
+                                                        <i class="fa fa-info" aria-hidden="true"></i>&nbsp;Información
                                                     </button>
                                                 </form>  
                                             </td>
