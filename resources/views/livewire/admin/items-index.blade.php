@@ -17,7 +17,6 @@
                                     <th class="text-center">NOMBRE</th>
                                     <th class="text-center">CANTIDAD</th>
                                     <th class="text-center">CATEGORIA</th>
-                                    <th class="text-center">DESCRIPCION</th>
                                     <th class="text-center">ESTADO</th>
                                     <th class="text-center">ACCIONES</th>
                                 </tr>
@@ -31,7 +30,6 @@
                                         <td class="text-center">{{ $item->nombre }}</td>
                                         <td class="text-center">{{ $item->cantidad }}</td>
                                         <td class="text-center">{{ $categoria->nombre}}</td>
-                                        <td class="text-center">{{ $item->descripcion}}</td>
                                         <td class="text-center">
                                             {{ $item->cantidad > 0 ? 'Disponible' : 'No disponible' }}
                                         </td>

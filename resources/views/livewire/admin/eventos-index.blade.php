@@ -8,8 +8,7 @@
             <div class="card mt-4">
                 <div class="card-body">
                     <div class="table-responsive" style="overflow-x: auto;">
-                        <table id="datatable" class="table table-bordered table-striped table-hover nowrap"
-                               width="100%">
+                        <table id="datatable" class="table table-bordered table-striped table-hover nowrap" width="100%">
                             <thead class="thead-dark">
                             <tr>
                                 <th class="text-center">ACCIONES</th>
@@ -33,11 +32,10 @@
                                     <td class="text-center">
                                         <!-- Botón Editar -->
                                         <a href="{{ route('evento.edit', $evento) }}"
-                                           class="btn btn-success btn-sm"
-                                           title="Editar">
+                                        class="btn btn-success btn-sm {{ in_array($evento->estado, ['REALIZADO', 'REALIZADO CON OBS']) ? 'disabled' : '' }}"
+                                        title="{{ in_array($evento->estado, ['REALIZADO', 'REALIZADO CON OBS']) ? 'No se puede editar este evento' : 'Editar' }}">
                                             <i class="fa fa-edit"></i>
                                         </a>
-
                                         <!-- Botón Ver-->
                                         <a href="{{ route('eventos.pdf', $evento->id) }}" target="_blank"
                                            class="btn btn-warning btn-sm"
@@ -47,7 +45,7 @@
                                         </a>
                                     </td>
                                     <td class="text-center">{{ $evento->nombre }}</td>
-                                    <td class="text-center">{{ $evento->cliente->nombre }}</td>
+                                    <td class="text-center">{{ $evento->cliente->ci }}</td>
                                     <td class="text-center">{{ date('Y-m-d H:i', strtotime($evento->fechahora_ini)) }}</td>
                                     <td class="text-center">{{ date('Y-m-d H:i', strtotime($evento->fechahora_fin)) }}</td>
                                     @if (!is_null($evento->fechahora_devolucion))
@@ -79,16 +77,6 @@
                                         @endswitch
                                     </td>
                                     <td class="text-center">{{ $evento->user->name }}</td>
-
-                                    {{-- <td class="text-center">
-                                        <a class="btn btn-success" href="{{ route('admin.eventos.edit', $evento) }}" title="Editar">
-                                            <i class="fa fa-pen" aria-hidden="true">&nbsp;Editar</i>
-                                        </a>
-                                        <a class="btn btn-primary" href="{{ route('admin.videos.index', $evento) }}" title="Asignar Video">
-                                            <i class="fas fa-sign-in-alt" aria-hidden="true">&nbsp;Videos</i>
-                                        </a>
-
-                                    </td> --}}
                                 </tr>
                             @endforeach
                             </tbody>

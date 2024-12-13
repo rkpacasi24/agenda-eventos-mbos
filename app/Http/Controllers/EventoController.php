@@ -265,7 +265,7 @@ class EventoController extends Controller
         }
 
 
-        return redirect()->route('evento.index');
+        return redirect()->route('evento.index')->with('success','Evento actualizado con exito');
     }
 
     public function destroy(Evento $evento)

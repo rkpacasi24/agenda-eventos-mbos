@@ -172,7 +172,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'),'verified'])
     Route::get('reportes/requerimientos/pdf', [ReporteController::class, 'generarPDFRequerimientos'])->name('reportes.requerimientos.pdf');
 
     // routes/web.php
-    Route::get('/register', [RegisteredUserController::class, 'create']);
-    Route::post('/register', [RegisteredUserController::class, 'store']);
+    Route::get('/custom-register', [RegisteredUserController::class, 'create'])->middleware('guest')->name('register');
+
+    Route::post('/custom-register', [RegisteredUserController::class, 'store'])->middleware('guest'); 
 
 });

@@ -24,10 +24,9 @@
                                 @foreach ($requerimientos as $requerimiento)
                                     <tr>
                                         <td class="text-center">
-                                            <!-- Botón Editar -->
-                                            <a href="{{ route('requerimientos.edit', $requerimiento->id) }}" 
-                                               class="btn btn-success btn-sm" 
-                                               title="Editar">
+                                            <a href="{{ route('requerimiento.edit', $requerimiento) }}"
+                                            class="btn btn-success btn-sm {{ in_array($requerimiento->estado, ['REALIZADO', 'REALIZADO CON OBS']) ? 'disabled' : '' }}"
+                                            title="{{ in_array($requerimiento->estado, ['REALIZADO', 'REALIZADO CON OBS']) ? 'No se puede editar este requerimiento' : 'Editar' }}">
                                                 <i class="fa fa-edit"></i>
                                             </a>
                                             <!-- Botón Ver PDF -->

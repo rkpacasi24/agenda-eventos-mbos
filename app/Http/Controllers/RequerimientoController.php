@@ -190,8 +190,6 @@ class RequerimientoController extends Controller
  
              $prestamo->save();
          }
-
-
         return redirect()->route('requerimiento.index')->with('success','Requerimiento actualizado con exito');
     }
 

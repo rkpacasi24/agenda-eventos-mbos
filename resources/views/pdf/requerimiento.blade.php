@@ -68,9 +68,9 @@
         }
 
         .table th, .table td {
-            border: 1px solid black;
-            padding: 5px;
-            text-align: center;
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
         }
 
         .field {
@@ -148,27 +148,43 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($requerimiento->prestamos as $prestamo)
-            <tr>
-                <td>{{ $prestamo->item->nombre ?? 'N/A' }}</td>
-                <td>{{ $prestamo->cantidad }}</td>
-                <td>{{ $prestamo->fechahora_devolucion }}</td>
-            </tr>
-            @endforeach
+            @php
+                $agrupados = $requerimiento->prestamos->groupBy('item.nombre')->map(function ($items) {
+                    return [
+                        'cantidad' => $items->sum('cantidad'),
+                        'ultima_fecha' => $items->max('fechahora_devolucion'),
+                    ];
+                });
+            @endphp
+
+            @forelse ($agrupados as $item => $datos)
+                <tr>
+                    <td>{{ $item }}</td>
+                    <td>{{ $datos['cantidad'] }}</td>
+                    <td>{{ $datos['ultima_fecha'] }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="3">No hay préstamos registrados</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 
     <!-- Firmas -->
     <div class="signature">
         <div>
+            <p></p>
             <p>_________________________</p>
             <p>FIRMA VB ADMINISTRADOR</p>
         </div>
         <div>
+            <p></p>
             <p>_________________________</p>
             <p>FIRMA SOLICITANTE</p>
         </div>
         <div>
+            <p></p>
             <p>_________________________</p>
             <p>FIRMA RESPONSABLE</p>
         </div>

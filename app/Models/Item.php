@@ -11,7 +11,19 @@ class Item extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = ['nombre', 'descripcion', 'cantidad', 'categoria_id','estado'];
+    protected static function boot()
+    {
+        parent::boot();
 
+        // Establecer cantidad siempre en 1 antes de guardar
+        static::creating(function ($item) {
+            $item->cantidad = 1;
+        });
+
+        static::updating(function ($item) {
+            $item->cantidad = 1;
+        });
+    }
     public function categoria()
     {
         return $this->belongsTo(Categoria::class, 'categoria_id');

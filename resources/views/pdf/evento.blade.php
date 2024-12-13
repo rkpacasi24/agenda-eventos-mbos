@@ -126,7 +126,7 @@
             <div class="field"><strong>Fecha de Fin:</strong> {{ $evento->fechahora_fin }}</div>
         </div>
     </div>
-
+ 
     <div class="section-title">DATOS DEL SOLICITANTE</div>
     <div class="data-container">
         <div class="row-inline">
@@ -137,14 +137,24 @@
     </div>
 
     <div class="section-title">DATOS ADICIONALES</div>
-        <div class="data-container">
-            <div class="row-inline">
-                <div class="field"><strong>Estacionamiento:</strong> {{ $evento->parqueo ? 'Sí' : 'No' }}</div>
-                <div class="field"><strong>Limpieza:</strong> {{ $evento->limpieza ? 'Sí' : 'No' }}</div>
-                <div class="field"><strong>Baños:</strong> {{ $evento->banios ? 'Sí' : 'No' }}</div>
-                <div class="field" style="flex: 1;"><strong>Encargado de Limpieza:</strong> {{ $evento->encargado }}</div>
-            </div>
-        </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Estacionamiento</th>
+                <th>Limpieza</th>
+                <th>Baños</th>
+                <th>Encargado de Limpieza</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ $evento->parqueo ? 'Sí' : 'No' }}</td>
+                <td>{{ $evento->limpieza ? 'Sí' : 'No' }}</td>
+                <td>{{ $evento->banios ? 'Sí' : 'No' }}</td>
+                <td>{{ $evento->encargado }}</td>
+            </tr>
+        </tbody>
+    </table>
 
     <div class="section-title">DATOS DE LOS PRÉSTAMOS</div>
     <table class="table">
@@ -156,11 +166,20 @@
             </tr>
         </thead>
         <tbody>
-            @forelse ($evento->prestamos as $prestamo)
+            @php
+                $agrupados = $evento->prestamos->groupBy('item.nombre')->map(function ($items) {
+                    return [
+                        'cantidad' => $items->sum('cantidad'),
+                        'ultima_fecha' => $items->max('fechahora_devolucion'),
+                    ];
+                });
+            @endphp
+
+            @forelse ($agrupados as $item => $datos)
                 <tr>
-                    <td>{{ $prestamo->item->nombre }}</td>
-                    <td>{{ $prestamo->cantidad }}</td>
-                    <td>{{ $prestamo->fechahora_devolucion }}</td>
+                    <td>{{ $item }}</td>
+                    <td>{{ $datos['cantidad'] }}</td>
+                    <td>{{ $datos['ultima_fecha'] }}</td>
                 </tr>
             @empty
                 <tr>
@@ -179,14 +198,17 @@
 
     <div class="signature">
         <div>
+            <p></p>
             <p>_________________________</p>
             <p>FIRMA VB ADMINISTRADOR</p>
         </div>
         <div>
+            <p></p>
             <p>_________________________</p>
             <p>FIRMA SOLICITANTE</p>
         </div>
-        <div>            
+        <div>      
+            <p></p>      
             <p>_________________________</p>
             <p>FIRMA ENCARGADO EVENTOS</p>
         </div>
